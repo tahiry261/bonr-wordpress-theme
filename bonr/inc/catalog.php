@@ -109,11 +109,16 @@ function bonr_magasins_shortcode( $atts ) {
     $out = '<div class="home-mag-grid">';
     foreach ( $terms as $term ) {
         if ( 'uncategorized' === $term->slug ) continue;
+        // La grille d'accueil suit le design V9 : seuls les magazines qui ont une
+        // page éditoriale (mag-<slug>) y figurent. Une catégorie créée pour
+        // préserver d'anciens produits reste consultable en boutique sans
+        // s'inviter sur la page d'accueil.
+        $page = get_page_by_path( 'mag-' . $term->slug );
+        if ( ! $page ) continue;
         $img = bonr_cat_cover( $term );
         // Par défaut on renvoie vers la page éditoriale du magazine, qui liste
         // les numéros et abonnements de la catégorie.
-        $page = get_page_by_path( 'mag-' . $term->slug );
-        $url  = $page ? get_permalink( $page ) : get_term_link( $term );
+        $url  = get_permalink( $page );
         if ( 'categorie' === $atts['lien'] ) {
             $url = get_term_link( $term );
         }
