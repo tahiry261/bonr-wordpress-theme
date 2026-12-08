@@ -1,0 +1,29 @@
+<?php
+/**
+ * Pied de page V9 avec le guide « Sophie » — identique sur les 33 pages.
+ */
+if ( ! defined( 'ABSPATH' ) ) exit;
+?>
+</div><!-- /.central-column -->
+<?php get_template_part( 'template-parts/rail' ); ?>
+</div><!-- /.page-layout -->
+
+<footer>
+  <details class="sophie">
+    <summary><img alt="Illustration du catalogue B ON R" src="<?php echo esc_url( BONR_URI . '/assets/img/sophie.webp' ); ?>" loading="lazy" /> Sophie · Votre guide</summary>
+    <p>Comment puis-je vous aider sur cette page ?</p>
+    <a href="<?php echo esc_url( bonr_url( 'podcasts' ) ); ?>">Trouver et écouter un épisode</a>
+    <a href="<?php echo esc_url( bonr_url( 'boutique' ) ); ?>">Lire un magazine</a>
+    <a href="<?php echo esc_url( bonr_url( 'club' ) . '#ulule' ); ?>">Soutenir nos productions</a>
+    <a href="<?php echo esc_url( bonr_url( 'audience' ) ); ?>">Faire connaître ma marque</a>
+    <small>Guide du catalogue public B ON R.</small>
+    <form><label for="sophie-q">Votre recherche</label><input id="sophie-q" placeholder="Art, enquête, publicité…" required="" /><button>Rechercher</button></form>
+    <div aria-live="polite" id="answers"></div>
+  </details>
+  <b>B ON R</b> · Podcasts · Presse · TV <span>Maquette de préproduction — partenaires et audiences à confirmer.</span>
+  <a href="mailto:contact@axala.fr">Contact</a>
+</footer>
+
+<?php wp_footer(); ?>
+</body>
+</html>

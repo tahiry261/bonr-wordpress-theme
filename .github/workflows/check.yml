@@ -1,0 +1,16 @@
+name: Vérifier le paquet du thème
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Cohérence des versions
+        run: python tools/publish.py
+      - name: Structure du ZIP
+        run: python -c "import zipfile; z=zipfile.ZipFile('bonr.zip'); assert 'bonr/style.css' in z.namelist(); print(len(z.namelist()), 'fichiers')"
+      - name: Aucun fichier modifié par la reconstruction
+        run: git diff --exit-code

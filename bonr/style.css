@@ -1,0 +1,15 @@
+/*
+Theme Name: B ON R
+Theme URI: https://b-media.fr
+Author: B-Media
+Author URI: https://b-media.fr
+Description: Thème WordPress reconstruit à partir du design V9 validé par le client. Contenus éditables depuis l'administration WordPress.
+Version: 1.4.0
+Changelog: 1.4.0 — mises à jour automatiques depuis GitHub (inc/updater.php, UpdateURI). 1.3.0 — bouton « Acheter le numéro numérique » dynamique vers le dernier numéro du magazine. 1.2.0 — déchargement conditionnel des assets WooCommerce, images WebP sans perte avec dimensions et lazy-loading, correctif du bouton étiré. 1.1.0 — colonne latérale en widgets, catalogue WooCommerce branché sur les pages magazine (shortcodes), grilles produits, motifs Gutenberg. 1.0.0 — reconstruction du design V9.
+Requires at least: 6.0
+Tested up to: 7.1
+Requires PHP: 8.0
+License: GPLv2 or later
+UpdateURI: https://github.com/tahiry261/bonr-wordpress-theme
+Text Domain: bonr
+*/
