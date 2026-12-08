@@ -62,3 +62,43 @@ header { inline-size: 100%; }
    s'étire sur toute la largeur (règle « Anciens numéros » des fiches magazine). */
 .page-layout .wrap > .btn,
 .page-layout .wrap > p > .btn { align-self: flex-start; }
+
+/* ------------------------------------------------------------------
+   Correctifs d'interface (décembre 2026)
+   1. Le trait jaune du menu ne marque plus que l'entrée de la page courante.
+   2. Le guide « Sophie » redevient flottant : son ouverture ne modifie
+      plus la hauteur du pied de page ni le contenu consulté.
+   3. Les bandeaux B TV, Club et partenaires passent en pleine largeur.
+   4. Le bandeau B TV est repris dans le pied de page, sur toutes les pages.
+   ------------------------------------------------------------------ */
+
+/* 1. Menu : trait jaune sur la seule entrée courante */
+nav summary { border-bottom: 0; }
+nav details.nav-current > summary,
+nav > a.nav-current { border-bottom: 3px solid #ffc34a; }
+
+/* 2. Guide Sophie flottant, hors flux */
+.sophie {
+  position: fixed;
+  inset: auto 18px 18px auto;
+  margin: 0;
+  float: none;
+  z-index: 60;
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+}
+.sophie[open] { width: min(390px, calc(100vw - 36px)); }
+footer { min-height: 0; }
+
+/* 3. Bandeaux pleine largeur (la colonne centrale fait 83 % du grid) */
+@media (min-width: 900px) {
+  .page-layout .central-column > .reference-strip,
+  .page-layout .central-column > .home-club-new,
+  .page-layout .central-column > .partner-preview {
+    width: 120.4819277%;
+  }
+}
+
+/* 4. Bandeau B TV du pied de page */
+.tv-footer { display: block; line-height: 0; background: #031525; }
+.tv-footer img { width: 100%; display: block; }

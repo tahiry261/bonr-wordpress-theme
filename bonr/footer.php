@@ -8,6 +8,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 <?php get_template_part( 'template-parts/rail' ); ?>
 </div><!-- /.page-layout -->
 
+<a class="tv-footer" href="<?php echo esc_url( bonr_url( 'tv' ) ); ?>" aria-label="Accéder à B TV">
+  <img src="<?php echo esc_url( BONR_URI . '/assets/img/tv-bandeau.webp' ); ?>"
+       alt="B TV — Reportages, enquêtes, documentaires, interviews" loading="lazy" />
+</a>
+
 <footer>
   <details class="sophie">
     <summary><img alt="Illustration du catalogue B ON R" src="<?php echo esc_url( BONR_URI . '/assets/img/sophie.webp' ); ?>" loading="lazy" /> Sophie · Votre guide</summary>

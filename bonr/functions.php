@@ -6,7 +6,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BONR_VERSION', '1.5.0' );
+define( 'BONR_VERSION', '1.6.0' );
 define( 'BONR_URI', get_template_directory_uri() );
 define( 'BONR_PATH', get_template_directory() );
 
@@ -138,17 +138,33 @@ function bonr_nav() {
         array( 'La galerie d’art', 'galerie', array() ),
     );
     echo '<nav>';
+    $current = '';
+    if ( is_page() ) {
+        $current = (string) get_post_field( 'post_name', get_the_ID() );
+    } elseif ( function_exists( 'is_shop' ) && ( is_shop() || is_product() || is_product_category() || is_product_tag() ) ) {
+        $current = 'boutique';
+    } elseif ( is_home() ) {
+        $current = 'journal';
+    }
     foreach ( $items as $item ) {
         list( $label, $slug, $children ) = $item;
+        // Une entree est « courante » si la page affichee est son slug ou celui d'un enfant.
+        $slugs = array( $slug );
+        foreach ( $children as $child ) {
+            $slugs[] = $child[1];
+        }
+        $is_current = in_array( $current, $slugs, true ) ? ' nav-current' : '';
         if ( $children ) {
-            $class = ( $slug === 'sales-menu' ) ? ' class="sales-menu"' : '';
-            echo '<details' . $class . '><summary>' . esc_html( $label ) . '</summary>';
+            $class = ( $slug === 'sales-menu' ) ? 'sales-menu' : '';
+            $class = trim( $class . $is_current );
+            echo '<details' . ( $class ? ' class="' . esc_attr( $class ) . '"' : '' ) . '><summary>' . esc_html( $label ) . '</summary>';
             foreach ( $children as $child ) {
                 echo '<a href="' . esc_url( bonr_url( $child[1], $child[2] ) ) . '">' . esc_html( $child[0] ) . '</a>';
             }
             echo '</details>';
         } else {
-            echo '<a href="' . esc_url( bonr_url( $slug ) ) . '">' . esc_html( $label ) . '</a>';
+            $cls = trim( $is_current );
+            echo '<a' . ( $cls ? ' class="' . esc_attr( $cls ) . '"' : '' ) . ' href="' . esc_url( bonr_url( $slug ) ) . '">' . esc_html( $label ) . '</a>';
         }
     }
     echo '</nav>';
