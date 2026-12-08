@@ -6,7 +6,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BONR_VERSION', '1.6.1' );
+define( 'BONR_VERSION', '1.7.0' );
 define( 'BONR_URI', get_template_directory_uri() );
 define( 'BONR_PATH', get_template_directory() );
 
@@ -136,6 +136,7 @@ function bonr_nav() {
         array( 'Le Club', 'club', array() ),
         array( 'La boutique', 'boutique', array() ),
         array( 'La galerie d’art', 'galerie', array() ),
+        array( 'Le Journal', 'journal', array() ),
     );
     echo '<nav>';
     $current = '';
@@ -178,7 +179,6 @@ function bonr_nav() {
  * Garder les ancres V9 (#audio, #marque, etc.) fonctionnelles dans le contenu.
  * Les pages sont enregistrées avec ces ID dans leurs blocs HTML.
  */
-
 // Pas de Google Fonts : le design V9 utilise Arial, déjà présent partout.
 
 /**
@@ -194,3 +194,43 @@ add_action( 'admin_bar_menu', function ( $bar ) {
         'meta'  => array( 'title' => 'Version du thème B ON R' ),
     ) );
 }, 100 );
+
+/**
+ * Image d'illustration d'un article : image à la une, sinon la première image
+ * du contenu, sinon un visuel du thème pour que les cartes restent homogènes.
+ */
+function bonr_post_image( $post_id = 0, $size = 'large' ) {
+    $post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+    if ( $post_id && has_post_thumbnail( $post_id ) ) {
+        $url = get_the_post_thumbnail_url( $post_id, $size );
+        if ( $url ) return $url;
+    }
+    $content = $post_id ? (string) get_post_field( 'post_content', $post_id ) : '';
+    if ( $content && preg_match( '/<img[^>]+src=["\']([^"\']+)["\']/i', $content, $m ) ) {
+        return $m[1];
+    }
+    return BONR_URI . '/assets/img/studio.png';
+}
+
+/** Temps de lecture arrondi, sur la base de 200 mots par minute. */
+function bonr_reading_time( $post_id = 0 ) {
+    $post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+    $text    = wp_strip_all_tags( (string) get_post_field( 'post_content', $post_id ) );
+    $words   = max( 1, str_word_count( $text ) );
+    return max( 1, (int) round( $words / 200 ) );
+}
+
+/** Nom de la première catégorie d'un article, ou « Le Journal » à défaut. */
+function bonr_first_category( $post_id = 0 ) {
+    $post_id = $post_id ? (int) $post_id : (int) get_the_ID();
+    $cats    = get_the_category( $post_id );
+    if ( $cats ) {
+        foreach ( $cats as $cat ) {
+            if ( 'non-classe' !== $cat->slug && 'uncategorized' !== $cat->slug ) {
+                return $cat->name;
+            }
+        }
+        return $cats[0]->name;
+    }
+    return 'Le Journal';
+}

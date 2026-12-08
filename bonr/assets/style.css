@@ -102,3 +102,65 @@ footer { min-height: 0; }
 /* 4. Bandeau B TV du pied de page */
 .tv-footer { display: block; line-height: 0; background: #031525; }
 .tv-footer img { width: 100%; display: block; }
+
+/* ------------------------------------------------------------------
+   Le Journal — liste et article (design validé le 8 décembre 2026)
+   Préfixe .jrn- pour ne pas entrer en collision avec WooCommerce.
+   ------------------------------------------------------------------ */
+.jrn-head{background:#031525;color:#fff;padding:34px 4% 30px}
+.jrn-head small{color:#ffc84c;letter-spacing:2px;font-size:12px;text-transform:uppercase}
+.jrn-head h1{font-size:clamp(30px,3.4vw,46px);margin:8px 0 10px;letter-spacing:-1.2px}
+.jrn-head p{max-width:620px;line-height:1.6;color:#c8d3df;margin:0;font-size:15px}
+.jrn-filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.jrn-filters a{background:#fff;border:1px solid #dfe5eb;border-radius:20px;padding:7px 14px;font-size:13px}
+.jrn-filters a.on{background:#07182b;color:#fff;border-color:#07182b}
+.jrn-une{display:grid;grid-template-columns:1.15fr 1fr;gap:0;background:#fff;border:1px solid #e4e8ec;border-radius:10px;overflow:hidden;box-shadow:0 6px 20px #07182b0c;margin:6px 0 26px}
+.jrn-une img{width:100%;height:100%;min-height:280px;object-fit:cover;display:block}
+.jrn-une>div{padding:26px}
+.jrn-une small,.jrn-card small{color:#a2791f;letter-spacing:1.6px;font-size:11px;text-transform:uppercase;font-weight:bold}
+.jrn-une h2{font-size:clamp(22px,2.4vw,32px);line-height:1.15;margin:10px 0 12px;border:0;padding:0;letter-spacing:-.8px}
+.jrn-une p{line-height:1.6;color:#39465a;margin:0 0 18px}
+.jrn-meta{font-size:12px;color:#7b8798}
+.jrn-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.jrn-card{background:#fff;border:1px solid #e4e8ec;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 20px #07182b0c}
+.jrn-card img{width:100%;height:170px;object-fit:cover;display:block}
+.jrn-card>div{padding:14px 15px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.jrn-card h3{font-size:16px;line-height:1.3;margin:0;font-weight:700}
+.jrn-card p{font-size:13px;line-height:1.5;color:#4a5768;margin:0;flex:1}
+.jrn-pager{display:flex;gap:8px;justify-content:center;margin:28px 0 6px;flex-wrap:wrap}
+.jrn-pager .page-numbers{padding:8px 14px;border-radius:20px;background:#fff;box-shadow:0 2px 8px #0001;font-size:13px}
+.jrn-pager .page-numbers.current{background:#07182b;color:#fff}
+
+/* Article */
+.jrn-crumbs{font-size:12px;color:#7b8798}
+.jrn-crumbs a{text-decoration:underline}
+.jrn-kicker{color:#a2791f;letter-spacing:1.8px;font-size:11px;text-transform:uppercase;font-weight:bold;margin:18px 0 8px}
+.jrn-title{font-size:clamp(27px,3.6vw,46px);line-height:1.08;letter-spacing:-1.4px;margin:0 0 14px;max-width:900px}
+.jrn-standfirst{font-size:clamp(15px,1.6vw,19px);line-height:1.55;color:#3d4a5c;max-width:760px;margin:0 0 18px}
+.jrn-byline{display:flex;align-items:center;gap:12px;font-size:13px;color:#5c6a7c;border-top:1px solid #e1e6eb;border-bottom:1px solid #e1e6eb;padding:12px 0;max-width:900px}
+.jrn-byline b{color:#07182b}
+.jrn-hero{margin:22px 4% 0}
+.jrn-hero img{width:100%;max-height:430px;object-fit:cover;display:block;border-radius:10px}
+.jrn-hero figcaption{font-size:12px;color:#7b8798;padding-top:8px}
+.jrn-body{max-width:780px;margin:0 auto;font-size:17px;line-height:1.78;color:#1b2838}
+.jrn-body>p:first-of-type::first-letter{float:left;font-size:58px;line-height:.86;padding:6px 10px 0 0;font-weight:bold;color:#07182b}
+.jrn-body h2{font-size:24px;letter-spacing:-.5px;margin:34px 0 12px;border-left:4px solid #ffc84c;padding-left:14px}
+.jrn-body h3{font-size:20px;margin:26px 0 10px}
+.jrn-body p{margin:0 0 18px}
+.jrn-body blockquote{margin:28px 0;padding:4px 0 4px 22px;border-left:3px solid #d4a22c;font-size:21px;line-height:1.45;color:#0d1f33;font-style:italic}
+.jrn-body img{max-width:100%;height:auto;border-radius:8px}
+.jrn-body figure{margin:26px 0}
+.jrn-body figcaption{font-size:12px;color:#7b8798;padding-top:8px}
+.jrn-share{max-width:780px;margin:30px auto 10px;display:flex;align-items:center;gap:10px;padding:16px 0;border-top:1px solid #e1e6eb;border-bottom:1px solid #e1e6eb;font-size:13px;color:#5c6a7c;flex-wrap:wrap}
+.jrn-share a{border:1px solid #dfe5eb;border-radius:20px;padding:7px 14px;background:#fff}
+.jrn-related{max-width:780px;margin:30px auto 10px}
+.jrn-related h2{font-size:22px;border-left:4px solid #ffc84c;padding-left:14px;letter-spacing:-.6px}
+.jrn-related-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.jrn-related-grid a{background:#fff;border:1px solid #e4e8ec;border-radius:10px;overflow:hidden;display:block}
+.jrn-related-grid img{width:100%;height:130px;object-fit:cover;display:block}
+.jrn-related-grid div{padding:12px 13px 14px}
+.jrn-related-grid small{color:#a2791f;font-size:10px;letter-spacing:1.3px;text-transform:uppercase;font-weight:bold}
+.jrn-related-grid h3{font-size:14px;line-height:1.3;margin:6px 0 0}
+@media(max-width:899px){.jrn-une{grid-template-columns:1fr}.jrn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jrn-body{max-width:100%}.jrn-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.jrn-grid,.jrn-related-grid{grid-template-columns:1fr}.jrn-hero img{max-height:240px}}
+.art-head{padding:26px 4% 0}
