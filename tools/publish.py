@@ -1,8 +1,16 @@
-"""Reconstruit bonr.zip et met a jour update.json depuis la version de style.css."""
+"""Reconstruit bonr.zip et met a jour update.json depuis la version de style.css.
+
+Le paquet est reproductible : ordre, horodatages, permissions et compression sont
+fixes, donc deux executions sur deux machines produisent un fichier identique au
+bit pres. C'est ce qui permet a l'integration continue de verifier que le ZIP
+versionne correspond bien aux sources.
+"""
 import json
 import re
 import zipfile
 from pathlib import Path
+
+FIXED_DATE = (2026, 1, 1, 0, 0, 0)
 
 ROOT = Path(__file__).resolve().parent.parent
 THEME = ROOT / "bonr"
@@ -33,10 +41,15 @@ def main():
     if php and php != ver:
         raise SystemExit("Versions divergentes : style.css=%s, functions.php=%s" % (ver, php))
 
-    with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(THEME.rglob("*")):
-            if p.is_file():
-                z.write(p, "bonr/" + p.relative_to(THEME).as_posix())
+    with zipfile.ZipFile(ZIP, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for p in sorted(THEME.rglob("*"), key=lambda q: q.relative_to(THEME).as_posix()):
+            if not p.is_file():
+                continue
+            info = zipfile.ZipInfo("bonr/" + p.relative_to(THEME).as_posix(), FIXED_DATE)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.create_system = 0
+            info.external_attr = 0o644 << 16
+            z.writestr(info, p.read_bytes(), compress_type=zipfile.ZIP_DEFLATED, compresslevel=9)
 
     data = json.loads(MANIFEST.read_text(encoding="utf-8"))
     data["version"] = ver
