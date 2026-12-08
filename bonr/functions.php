@@ -6,7 +6,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BONR_VERSION', '1.6.0' );
+define( 'BONR_VERSION', '1.6.1' );
 define( 'BONR_URI', get_template_directory_uri() );
 define( 'BONR_PATH', get_template_directory() );
 
@@ -141,6 +141,10 @@ function bonr_nav() {
     $current = '';
     if ( is_page() ) {
         $current = (string) get_post_field( 'post_name', get_the_ID() );
+        // Les pages magazine (mag-arts-magazine…) appartiennent à la rubrique Presse.
+        if ( strpos( $current, 'mag-' ) === 0 ) {
+            $current = 'presse';
+        }
     } elseif ( function_exists( 'is_shop' ) && ( is_shop() || is_product() || is_product_category() || is_product_tag() ) ) {
         $current = 'boutique';
     } elseif ( is_home() ) {
