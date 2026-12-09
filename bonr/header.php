@@ -18,6 +18,8 @@ if ( ! defined( 'ABSPATH' ) ) exit;
     <a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
         <img alt="B ON R — Podcasts, Presse, TV" src="<?php echo esc_url( BONR_URI . '/assets/img/nav-logo.webp' ); ?>" loading="eager" />
     </a>
+    <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Afficher le menu" />
+    <label class="nav-burger" for="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></label>
     <?php bonr_nav(); ?>
 </header>
 

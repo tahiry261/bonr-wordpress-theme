@@ -164,3 +164,45 @@ footer { min-height: 0; }
 @media(max-width:899px){.jrn-une{grid-template-columns:1fr}.jrn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jrn-body{max-width:100%}.jrn-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.jrn-grid,.jrn-related-grid{grid-template-columns:1fr}.jrn-hero img{max-height:240px}}
 .art-head{padding:26px 4% 0}
+
+/* 5. Menu mobile : en-tête collant et hamburger (sans JavaScript) */
+@media (max-width: 899px) {
+  header { position: sticky; top: 0; z-index: 90; min-height: 56px; padding: 8px 4%; }
+  header .brand { width: auto; max-width: 140px; }
+  header .brand img { width: 100%; height: auto; }
+  .nav-toggle { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .nav-burger {
+    display: flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 40px; height: 36px; margin-left: auto; padding: 6px 8px;
+    cursor: pointer; border: 1px solid #ffc34a; border-radius: 6px;
+  }
+  .nav-burger span { display: block; width: 100%; height: 2px; background: #ffc34a; }
+  header > nav { display: none; }
+  header:has(.nav-toggle:checked) > nav {
+    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: #031525; padding: 6px 4% 14px;
+    max-height: calc(100vh - 56px); overflow: auto;
+    box-shadow: 0 10px 20px #0006;
+  }
+  header:has(.nav-toggle:checked) > nav a,
+  header:has(.nav-toggle:checked) > nav summary {
+    display: block; padding: 10px 0; border-bottom: 1px solid #ffffff26;
+  }
+  header:has(.nav-toggle:checked) > nav details[open] a {
+    position: static; top: auto; left: auto; min-width: 0; padding-left: 16px;
+  }
+  header:has(.nav-toggle:checked) nav a.nav-current,
+  header:has(.nav-toggle:checked) nav details.nav-current > summary {
+    border-bottom: 3px solid #ffc34a;
+  }
+}
+@media (min-width: 900px) { .nav-toggle, .nav-burger { display: none; } }
+
+/* Mobile : bloc « Le Club des Mécènes » empilé pour aligner image et texte */
+@media (max-width: 600px) {
+  .home-club-new { flex-direction: column; align-items: stretch; text-align: left; gap: 12px; padding: 20px 5%; }
+  .home-club-new figure { width: 100%; max-width: 240px; align-self: center; }
+  .home-club-new img { max-height: 190px; }
+  .home-club-new figcaption { text-align: center; }
+}
