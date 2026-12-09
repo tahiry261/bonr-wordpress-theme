@@ -22,7 +22,11 @@ if ( ! defined( 'ABSPATH' ) ) exit;
     <a href="<?php echo esc_url( bonr_url( 'club' ) . '#ulule' ); ?>">Soutenir nos productions</a>
     <a href="<?php echo esc_url( bonr_url( 'audience' ) ); ?>">Faire connaître ma marque</a>
     <small>Guide du catalogue public B ON R.</small>
-    <form><label for="sophie-q">Votre recherche</label><input id="sophie-q" placeholder="Art, enquête, publicité…" required="" /><button>Rechercher</button></form>
+    <form role="search" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="get">
+      <label for="sophie-q">Votre recherche</label>
+      <input id="sophie-q" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="Art, enquête, publicité…" required="" />
+      <button>Rechercher</button>
+    </form>
     <div aria-live="polite" id="answers"></div>
   </details>
   <b>B ON R</b> · Podcasts · Presse · TV <span>Maquette de préproduction — partenaires et audiences à confirmer.</span>

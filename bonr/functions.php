@@ -6,7 +6,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BONR_VERSION', '1.8.0' );
+define( 'BONR_VERSION', '1.8.1' );
 define( 'BONR_URI', get_template_directory_uri() );
 define( 'BONR_PATH', get_template_directory() );
 
@@ -234,3 +234,15 @@ function bonr_first_category( $post_id = 0 ) {
     }
     return 'Le Journal';
 }
+
+/**
+ * La recherche publique couvre aussi les produits (magazines et boutique).
+ * Les pages portent les séries podcast : elles sont déjà incluses via « page ».
+ */
+add_action( 'pre_get_posts', function ( $query ) {
+    if ( is_admin() || ! $query->is_main_query() || ! $query->is_search() ) {
+        return;
+    }
+    $query->set( 'post_type', array( 'post', 'page', 'product' ) );
+    $query->set( 'posts_per_page', 30 );
+} );
