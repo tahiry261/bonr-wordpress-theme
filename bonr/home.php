@@ -17,8 +17,8 @@ $cats = get_categories( array( 'hide_empty' => true ) );
 ?>
 <section class="jrn-head">
     <small>Le Journal</small>
-    <h1>Enquêtes, coulisses et grands entretiens</h1>
-    <p>Les articles de fond signés par les rédactions de B ON R, à lire librement.</p>
+    <h1><?php echo is_category() ? esc_html( single_cat_title( '', false ) ) : 'Enquêtes, coulisses et grands entretiens'; ?></h1>
+    <p><?php echo is_category() ? 'Les articles du Journal classés dans cette rubrique.' : 'Les articles de fond signés par les rédactions de B ON R, à lire librement.'; ?></p>
 </section>
 
 <div class="wrap">
