@@ -1,0 +1,186 @@
+/* Connexion WordPress aux couleurs de B ON R — sans plugin. */
+:root {
+  --bonr-navy: #031525;
+  --bonr-gold: #ffc34a;
+  --bonr-ink: #1b1d21;
+  --bonr-muted: #6b7280;
+}
+
+html.login body.login,
+body.login {
+  background-color: var(--bonr-navy) !important;
+  background-image: radial-gradient(circle at 16% 82%, rgba(255, 195, 74, .16), transparent 55%);
+  color: var(--bonr-ink);
+}
+
+body.login #login {
+  width: min(100% - 32px, 420px);
+  padding: 0;
+  margin-block: 6vh;
+}
+
+/* Logo : on remplace le logo WordPress par le lettrage B ON R. */
+body.login h1.login-logo {
+  margin: 0 0 22px;
+  text-align: center;
+}
+body.login h1.login-logo a,
+body.login #login h1 a {
+  background: none !important;
+  display: inline-block;
+  width: auto !important;
+  height: auto !important;
+  text-indent: 0 !important;
+  font-size: 0 !important;
+  line-height: 1;
+  color: var(--bonr-gold);
+  text-decoration: none;
+}
+body.login h1.login-logo a::before,
+body.login #login h1 a::before {
+  content: "B ON R";
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -2px;
+}
+body.login h1.login-logo a:hover::before,
+body.login #login h1 a:hover::before { color: #fff; }
+body.login h1.login-logo img,
+body.login #login h1 img { display: none !important; }
+
+body.login form,
+body.login #loginform,
+body.login #registerform,
+body.login #lostpasswordform {
+  background: #fff;
+  border: 1px solid #e3e6ea;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .35);
+  margin: 0;
+}
+
+body.login .bonr-login-kicker {
+  margin: 0 0 22px;
+  color: var(--bonr-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+body.login form p {
+  margin-block-end: 16px;
+}
+body.login label {
+  color: var(--bonr-ink);
+  font-weight: 700;
+  font-size: 13px;
+}
+body.login .input,
+body.login input[type="text"],
+body.login input[type="password"],
+body.login input[type="email"] {
+  font: inherit;
+  font-size: 16px;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #8b96a5;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--bonr-ink);
+  box-shadow: none;
+  width: 100%;
+}
+body.login :where(input, button, a, select, textarea):focus-visible {
+  outline: 3px solid var(--bonr-gold);
+  outline-offset: 2px;
+}
+body.login input[type="checkbox"] {
+  accent-color: #a87400;
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+body.login .forgetmenot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+}
+body.login .forgetmenot label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+body.login #wp-submit,
+body.login .button-primary {
+  float: none;
+  display: block;
+  inline-size: 100%;
+  min-block-size: 50px;
+  margin: 4px 0 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bonr-gold);
+  color: var(--bonr-navy);
+  font: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  text-shadow: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: filter 150ms ease-out, transform 150ms ease-out;
+}
+body.login #wp-submit:hover,
+body.login .button-primary:hover { filter: brightness(.95); }
+body.login #wp-submit:active,
+body.login .button-primary:active { transform: translateY(1px); }
+body.login #wp-submit:focus-visible,
+body.login .button-primary:focus-visible {
+  outline: 3px solid var(--bonr-navy);
+  outline-offset: 3px;
+}
+
+body.login #nav,
+body.login #backtoblog,
+body.login .login-return-link {
+  padding: 14px 4px;
+  text-align: center;
+  font-size: 13px;
+}
+body.login #nav a,
+body.login #backtoblog a,
+body.login .login-return-link a {
+  color: #ffd980;
+  text-decoration: none;
+}
+body.login #nav a:hover,
+body.login #backtoblog a:hover { color: #fff; text-decoration: underline; }
+
+body.login #login_error,
+body.login .message,
+body.login .success {
+  border-inline-start: 4px solid var(--bonr-gold);
+  border-radius: 6px;
+  box-shadow: none;
+  padding: 12px 14px;
+  background: #fff8e6;
+  color: #5a4300;
+  font-size: 13px;
+}
+
+body.login .privacy-thanks { color: #b9c6d6; text-align: center; }
+
+@media (max-width: 600px) {
+  body.login #login { margin-block: 4vh; }
+  body.login form,
+  body.login #loginform,
+  body.login #registerform,
+  body.login #lostpasswordform { padding: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.login #wp-submit,
+  body.login .button-primary { transition: none; }
+}

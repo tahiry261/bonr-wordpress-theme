@@ -6,7 +6,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BONR_VERSION', '1.8.8' );
+define( 'BONR_VERSION', '1.8.9' );
 define( 'BONR_URI', get_template_directory_uri() );
 define( 'BONR_PATH', get_template_directory() );
 
@@ -257,4 +257,32 @@ add_action( 'pre_get_posts', function ( $query ) {
     }
     $query->set( 'post_type', array( 'post', 'page', 'product' ) );
     $query->set( 'posts_per_page', 30 );
+} );
+
+/* -------------------------------------------------------------------------
+ * Écrans de connexion WordPress : habillage aux couleurs du thème, sans plugin.
+ * Le formulaire natif et ses contrôles de sécurité ne sont pas modifiés.
+ * ---------------------------------------------------------------------- */
+
+add_action( 'login_enqueue_scripts', function () {
+    wp_enqueue_style( 'bonr-login', BONR_URI . '/assets/login.css', array(), BONR_VERSION );
+} );
+
+add_filter( 'login_headerurl', function () {
+    return home_url( '/' );
+} );
+
+add_filter( 'login_headertext', function () {
+    return 'B ON R — Retour au site';
+} );
+
+add_filter( 'login_headertitle', function () {
+    return 'B ON R — Retour au site';
+} );
+
+add_filter( 'login_message', function ( $message ) {
+    if ( is_user_logged_in() ) {
+        return $message;
+    }
+    return '<p class="bonr-login-kicker">Espace de rédaction B ON R</p>' . $message;
 } );
