@@ -33,6 +33,27 @@ if ( ! defined( 'ABSPATH' ) ) exit;
   <a href="mailto:contact@axala.fr">Contact</a>
 </footer>
 
+<script>
+(function(){
+  function wire(){
+    document.querySelectorAll('.rail-controls [data-scroll]').forEach(function(b){
+      if(b.dataset.railWired) return;
+      var rail=b.parentElement.nextElementSibling;
+      if(!rail||!rail.scrollBy) return;
+      b.dataset.railWired='1';
+      if(!b.getAttribute('aria-label')){
+        b.setAttribute('aria-label', Number(b.dataset.scroll)<0 ? 'Séries précédentes' : 'Séries suivantes');
+      }
+      b.addEventListener('click',function(){
+        rail.scrollBy({left:Number(b.dataset.scroll)*rail.clientWidth*0.8,
+          behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+      });
+    });
+  }
+  wire();
+  document.addEventListener('DOMContentLoaded',wire);
+})();
+</script>
 <?php wp_footer(); ?>
 </body>
 </html>

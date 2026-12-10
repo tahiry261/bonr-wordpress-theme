@@ -289,3 +289,9 @@ header { position: sticky; top: 0; z-index: 90; background: #031525; }
   .rail-card .book-mockup img{max-block-size:200px}
 }
 @media(prefers-reduced-motion:no-preference){.rail-carousel-track{scroll-behavior:smooth}}
+
+/* 9. Respiration des cartes de la colonne latérale */
+.rail-carousel-track{display:grid;gap:18px}
+@media(max-width:899px){
+  .rail-carousel-track{display:flex;gap:16px;padding-block:8px 14px}
+}
