@@ -6,7 +6,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BONR_VERSION', '1.8.9' );
+define( 'BONR_VERSION', '1.9.0' );
 define( 'BONR_URI', get_template_directory_uri() );
 define( 'BONR_PATH', get_template_directory() );
 
@@ -285,4 +285,161 @@ add_filter( 'login_message', function ( $message ) {
         return $message;
     }
     return '<p class="bonr-login-kicker">Espace de rédaction B ON R</p>' . $message;
+} );
+
+
+/* -------------------------------------------------------------------------
+ * Durcissement : réduire les signatures visibles et les surfaces inutiles.
+ * L'obfuscation n'est pas une protection : elle réduit seulement le bruit des
+ * scans automatisés. Les vraies barrières restent MAJ, 2FA, WAF, sauvegardes.
+ * ---------------------------------------------------------------------- */
+
+// Métadonnées "generator" (WordPress, WooCommerce...) et RSD.
+remove_action( 'wp_head', 'wp_generator' );
+add_filter( 'the_generator', '__return_empty_string' );
+remove_action( 'wp_head', 'rsd_link' );
+remove_action( 'wp_head', 'wlwmanifest_link' );
+remove_action( 'wp_head', 'rest_output_link_wp_head' );
+remove_action( 'template_redirect', 'rest_output_link_header', 11 );
+add_filter( 'wp_headers', function ( $headers ) {
+    unset( $headers['X-Pingback'] );
+    return $headers;
+} );
+
+// XML-RPC désactivé : aucune appli mobile ni Jetpack sur ce site.
+add_filter( 'xmlrpc_enabled', '__return_false' );
+
+// Pas d'énumération des auteurs par archives ou REST public.
+add_action( 'template_redirect', function () {
+    if ( is_author() ) {
+        wp_redirect( home_url( '/' ), 301 );
+        exit;
+    }
+} );
+
+// En-têtes complémentaires (X-Frame-Options et Referrer-Policy déjà posés par
+// l'hébergeur ; HSTS doit être réglé côté serveur, pas dans le thème).
+add_action( 'send_headers', function () {
+    if ( is_admin() ) {
+        return;
+    }
+    header( 'X-Content-Type-Options: nosniff' );
+    header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+    header( 'Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(self)' );
+} );
+
+/**
+ * Remplace les numéros de version WordPress/WooCommerce dans les URL d'assets
+ * par un jeton neutre, tout en gardant un cache-busting efficace.
+ */
+add_filter( 'style_loader_src', 'bonr_neutral_asset_version' );
+add_filter( 'script_loader_src', 'bonr_neutral_asset_version' );
+function bonr_neutral_asset_version( $src ) {
+    if ( ! is_string( $src ) || strpos( $src, 'ver=' ) === false ) {
+        return $src;
+    }
+    $versions = array( (string) get_bloginfo( 'version' ) );
+    if ( class_exists( 'WooCommerce' ) ) {
+        $versions[] = (string) WC()->version;
+    }
+    $parts = wp_parse_url( $src );
+    if ( empty( $parts['query'] ) ) {
+        return $src;
+    }
+    parse_str( $parts['query'], $args );
+    if ( empty( $args['ver'] ) || ! in_array( (string) $args['ver'], $versions, true ) ) {
+        return $src;
+    }
+    return add_query_arg( 'bv', BONR_VERSION, remove_query_arg( 'ver', $src ) );
+}
+
+add_filter( 'rest_authentication_errors', function ( $result ) {
+    if ( ! empty( $result ) ) {
+        return $result;
+    }
+    $route = '';
+    if ( isset( $_GET['rest_route'] ) ) {
+        $route = sanitize_text_field( wp_unslash( $_GET['rest_route'] ) );
+    } elseif ( isset( $_SERVER['REQUEST_URI'] ) ) {
+        $path = parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH );
+        if ( is_string( $path ) && strpos( $path, '/wp-json/wp/v2/users' ) !== false ) {
+            $route = '/wp/v2/users';
+        }
+    }
+    if ( $route === '/wp/v2/users' || $route === '/wp/v2/users/' ) {
+        return new WP_Error( 'rest_forbidden', 'Accès refusé.', array( 'status' => 401 ) );
+    }
+    return $result;
+} );
+
+
+/* -------------------------------------------------------------------------
+ * URL de connexion personnalisée, sans plugin.
+ * L'adresse publique devient /acces-redaction/. L'ancienne /wp-login.php
+ * redirige vers elle ; le formulaire natif continue d'être traité par WordPress.
+ * ---------------------------------------------------------------------- */
+
+define( 'BONR_LOGIN_SLUG', 'acces-redaction' );
+
+add_action( 'init', function () {
+    add_rewrite_rule( '^' . BONR_LOGIN_SLUG . '/?$', 'index.php?bonr_login=1', 'top' );
+
+    // Une seule réécriture après activation du thème.
+    if ( get_option( 'bonr_login_rewrite_pending' ) ) {
+        flush_rewrite_rules( false );
+        delete_option( 'bonr_login_rewrite_pending' );
+    }
+} );
+
+add_filter( 'query_vars', function ( $vars ) {
+    $vars[] = 'bonr_login';
+    return $vars;
+} );
+
+add_action( 'template_redirect', function () {
+    if ( get_query_var( 'bonr_login' ) !== '1' ) {
+        return;
+    }
+    require ABSPATH . 'wp-login.php';
+    exit;
+} );
+
+add_filter( 'login_url', function ( $url, $redirect, $force_reauth ) {
+    $custom = get_home_url( null, '/' . BONR_LOGIN_SLUG . '/', 'https' );
+    if ( $redirect ) {
+        $custom = add_query_arg( 'redirect_to', $redirect, $custom );
+    }
+    if ( $force_reauth ) {
+        $custom = add_query_arg( 'force_reauth', '1', $custom );
+    }
+    return $custom;
+}, 10, 3 );
+
+add_filter( 'site_url', function ( $url, $path, $scheme, $blog_id ) {
+    if ( ! is_string( $path ) || strpos( $path, 'wp-login.php' ) === false ) {
+        return $url;
+    }
+    $custom = get_home_url( $blog_id, '/' . BONR_LOGIN_SLUG . '/', 'https' );
+    $parts  = wp_parse_url( $path );
+    if ( ! empty( $parts['query'] ) ) {
+        parse_str( $parts['query'], $args );
+        $custom = add_query_arg( $args, $custom );
+    }
+    return $custom;
+}, 10, 4 );
+
+add_action( 'login_init', function () {
+    if ( empty( $_SERVER['REQUEST_URI'] ) || strpos( $_SERVER['REQUEST_URI'], 'wp-login.php' ) === false ) {
+        return;
+    }
+    $target = get_home_url( null, '/' . BONR_LOGIN_SLUG . '/', 'https' );
+    if ( ! empty( $_SERVER['QUERY_STRING'] ) ) {
+        $target = add_query_arg(
+            rawurlencode( wp_unslash( $_SERVER['QUERY_STRING'] ) ),
+            '',
+            $target
+        );
+    }
+    wp_safe_redirect( $target, 302 );
+    exit;
 } );
