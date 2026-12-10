@@ -6,7 +6,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BONR_VERSION', '1.9.0' );
+define( 'BONR_VERSION', '1.9.1' );
 define( 'BONR_URI', get_template_directory_uri() );
 define( 'BONR_PATH', get_template_directory() );
 
@@ -434,11 +434,8 @@ add_action( 'login_init', function () {
     }
     $target = get_home_url( null, '/' . BONR_LOGIN_SLUG . '/', 'https' );
     if ( ! empty( $_SERVER['QUERY_STRING'] ) ) {
-        $target = add_query_arg(
-            rawurlencode( wp_unslash( $_SERVER['QUERY_STRING'] ) ),
-            '',
-            $target
-        );
+        parse_str( wp_unslash( $_SERVER['QUERY_STRING'] ), $args );
+        $target = add_query_arg( $args, $target );
     }
     wp_safe_redirect( $target, 302 );
     exit;
