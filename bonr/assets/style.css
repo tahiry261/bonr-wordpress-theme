@@ -257,3 +257,35 @@ header { position: sticky; top: 0; z-index: 90; background: #031525; }
 @media (pointer: coarse) {
   .mag-cta { min-inline-size: 44px; }
 }
+
+/* 8. Cartes de la colonne latérale + carrousel mobile */
+.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.rail-cta{display:inline-block;margin-block-start:8px;padding:8px 13px;border-radius:20px;background:#ffc34a;color:#031525;font-weight:700;font-size:12px}
+.rail-carousel-controls,.rail-carousel-markers{display:none}
+@media(max-width:899px){
+  .rail-carousel{grid-column:1/-1;position:relative}
+  .rail-carousel-track{
+    display:flex;gap:12px;overflow-x:auto;
+    scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+    scroll-padding-inline:12px;padding:4px 12px 12px;
+    touch-action:manipulation;
+  }
+  .rail-carousel-track > *{flex:0 0 82%;scroll-snap-align:center;min-inline-size:0}
+  .rail-carousel-controls{display:flex;gap:8px;justify-content:space-between;padding:0 12px 4px}
+  .rail-carousel-controls button{
+    min-inline-size:44px;min-block-size:44px;border-radius:22px;
+    border:1px solid #ffc34a;background:#031525;color:#ffc34a;
+    font-size:18px;cursor:pointer;
+  }
+  .rail-carousel-markers{display:flex;gap:8px;justify-content:center;padding:6px 0 2px}
+  .rail-carousel-markers button{
+    min-inline-size:44px;min-block-size:44px;border-radius:50%;
+    border:1px solid #93a0af;background:#fff;color:#07182b;cursor:pointer;
+  }
+  .rail-carousel-markers button[aria-current="true"]{
+    background:#ffc34a;border-color:#ffc34a;font-weight:900;
+    outline:2px solid #07182b;outline-offset:1px;
+  }
+  .rail-card .book-mockup img{max-block-size:200px}
+}
+@media(prefers-reduced-motion:no-preference){.rail-carousel-track{scroll-behavior:smooth}}

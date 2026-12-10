@@ -1,28 +1,93 @@
 <?php
 /**
- * Colonne latérale — éditable depuis Apparence → Widgets.
+ * Colonne latérale — cartes éditoriales dynamiques.
  *
- * Deux zones :
- *  - « média à la une » : cartes empilables, autant que voulu ;
- *  - « compléments » : activités, galerie, promotion.
- * Tant qu'aucun widget n'est enregistré, la maquette V9 reste affichée.
+ * Trois cartes « dernier numéro » (données WooCommerce) et une carte
+ * « à lire dans le Journal ». Sur mobile, l'ensemble devient un carrousel
+ * à défilement natif avec snap, contrôles et annonce de position.
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
 $bonr_has_highlight = is_active_sidebar( 'bonr-rail-highlight' );
 $bonr_has_extra     = is_active_sidebar( 'bonr-rail-extra' );
+
+$bonr_magazines = array(
+    'arts-magazine'       => 'Arts Magazine',
+    'enquetes-criminelles' => 'Enquêtes Criminelles',
+    'vivadeco'             => 'VivaDéco',
+);
+
+$bonr_cards = array();
+foreach ( $bonr_magazines as $slug => $label ) {
+    $pid = function_exists( 'bonr_dernier_numero_id' ) ? bonr_dernier_numero_id( $slug ) : 0;
+    if ( ! $pid ) continue;
+    $title = get_the_title( $pid );
+    $num   = function_exists( 'bonr_numero_du_produit' ) ? bonr_numero_du_produit( $title ) : 0;
+    $thumb = has_post_thumbnail( $pid )
+        ? get_the_post_thumbnail( $pid, 'medium', array( 'loading' => 'lazy', 'alt' => esc_attr( $title ) ) )
+        : '<img src="' . esc_url( bonr_cover_fallback( $slug ) ) . '" alt="' . esc_attr( $title ) . '" loading="lazy" />';
+    $price = '';
+    if ( function_exists( 'wc_get_product' ) ) {
+        $product = wc_get_product( $pid );
+        if ( $product ) $price = wp_strip_all_tags( html_entity_decode( $product->get_price_html(), ENT_QUOTES, 'UTF-8' ) );
+    }
+    $bonr_cards[] = array(
+        'eyebrow' => 'DERNIER NUMÉRO',
+        'heading' => $label . ( $num ? ' n° ' . (int) $num : '' ),
+        'image'   => $thumb,
+        'detail'  => $price ? esc_html( $price ) : 'Voir le numéro',
+        'link'    => get_permalink( $pid ),
+        'cta'     => $num ? 'Acheter le n° ' . (int) $num . ' →' : 'Découvrir le magazine →',
+    );
+}
+
+$bonr_post = get_posts( array( 'post_type' => 'post', 'posts_per_page' => 1 ) );
+if ( $bonr_post ) {
+    $p = $bonr_post[0];
+    $thumb = has_post_thumbnail( $p )
+        ? get_the_post_thumbnail( $p, 'medium', array( 'loading' => 'lazy', 'alt' => esc_attr( get_the_title( $p ) ) ) )
+        : '<img src="' . esc_url( BONR_URI . '/assets/img/studio.png' ) . '" alt="" loading="lazy" />';
+    $bonr_cards[] = array(
+        'eyebrow' => 'À LIRE DANS LE JOURNAL',
+        'heading' => get_the_title( $p ),
+        'image'   => $thumb,
+        'detail'  => 'Enquêtes, coulisses et grands entretiens',
+        'link'    => get_permalink( $p ),
+        'cta'     => 'Lire l’article →',
+    );
+}
+$bonr_total = count( $bonr_cards );
 ?>
 <aside class="right-rail">
 <?php if ( $bonr_has_highlight ) : ?>
   <?php dynamic_sidebar( 'bonr-rail-highlight' ); ?>
-<?php else : ?>
-  <section class="featured">
-    <span class="eyebrow">LE MÉDIA À LA UNE</span>
-    <a href="<?php echo esc_url( bonr_url( 'mag-arts-magazine' ) ); ?>">
-      <div class="book-mockup"><img alt="Arts Magazine" src="<?php echo esc_url( BONR_URI . '/assets/img/arts-166.webp' ); ?>" loading="lazy" /></div>
-      <strong>Arts Magazine</strong>
-      <span>Découvrez le numéro →</span>
-    </a>
+<?php endif; ?>
+
+<?php if ( $bonr_cards ) : ?>
+  <section class="rail-carousel" aria-roledescription="carousel" aria-label="À la une de B ON R">
+    <div class="rail-carousel-controls">
+      <button type="button" class="rail-prev" aria-label="Carte précédente">←</button>
+      <button type="button" class="rail-next" aria-label="Carte suivante">→</button>
+    </div>
+    <div class="rail-carousel-track" role="group" aria-label="Cartes à la une" tabindex="0">
+      <?php foreach ( $bonr_cards as $i => $card ) : ?>
+        <article class="featured rail-card" role="group" aria-roledescription="slide" aria-label="<?php echo esc_attr( sprintf( '%d sur %d', $i + 1, $bonr_total ) ); ?>">
+          <span class="eyebrow"><?php echo esc_html( $card['eyebrow'] ); ?></span>
+          <a href="<?php echo esc_url( $card['link'] ); ?>">
+            <div class="book-mockup"><?php echo $card['image']; ?></div>
+            <strong><?php echo esc_html( $card['heading'] ); ?></strong>
+            <span><?php echo esc_html( $card['detail'] ); ?></span>
+            <span class="rail-cta"><?php echo esc_html( $card['cta'] ); ?></span>
+          </a>
+        </article>
+      <?php endforeach; ?>
+    </div>
+    <p class="rail-status visually-hidden" role="status" aria-live="polite"></p>
+    <nav class="rail-carousel-markers" aria-label="Choisir une carte">
+      <?php for ( $i = 1; $i <= $bonr_total; $i++ ) : ?>
+        <button type="button" data-marker="<?php echo (int) $i; ?>" data-marker-name="Aller à la carte <?php echo (int) $i; ?>" aria-label="Aller à la carte <?php echo (int) $i; ?>"<?php echo 1 === $i ? ' aria-current="true"' : ''; ?>><?php echo (int) $i; ?></button>
+      <?php endfor; ?>
+    </nav>
   </section>
 <?php endif; ?>
 
