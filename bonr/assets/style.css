@@ -209,3 +209,29 @@ header { position: sticky; top: 0; z-index: 90; background: #031525; }
   .home-club-new img { max-height: 190px; }
   .home-club-new figcaption { text-align: center; }
 }
+
+/* 6. Lien panier permanent dans l'en-tête */
+.cart-link {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: #ffc34a; text-decoration: none;
+  border: 1px solid #ffc34a; border-radius: 22px; padding: 6px 12px;
+  font-size: 13px; font-weight: 700; white-space: nowrap;
+}
+.cart-link:hover { background: rgba(255,195,74,.12); }
+.cart-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cart-count {
+  background: #ffc34a; color: #031525; min-width: 18px; height: 18px;
+  border-radius: 9px; display: inline-grid; place-items: center;
+  font-size: 11px; font-weight: 900; padding: 0 4px;
+}
+/* Ordre desktop : navigation puis panier à droite */
+@media (min-width: 900px) {
+  header > nav { order: 1; }
+  header .cart-link { order: 9; margin-left: auto; }
+}
+/* Ordre mobile : logo, panier, hamburger */
+@media (max-width: 899px) {
+  header .cart-link { order: 2; margin-left: auto; padding: 5px 8px; }
+  header .nav-burger { order: 3; margin-left: 0; }
+  .cart-link .cart-label { display: none; }
+}

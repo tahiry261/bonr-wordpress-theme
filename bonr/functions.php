@@ -6,7 +6,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BONR_VERSION', '1.8.4' );
+define( 'BONR_VERSION', '1.8.5' );
 define( 'BONR_URI', get_template_directory_uri() );
 define( 'BONR_PATH', get_template_directory() );
 
@@ -233,6 +233,18 @@ function bonr_first_category( $post_id = 0 ) {
         return $cats[0]->name;
     }
     return 'Le Journal';
+}
+
+/**
+ * Lien panier permanent dans l'en-tête, avec le nombre d'articles.
+ */
+function bonr_cart_link() {
+    $url = function_exists( 'wc_get_cart_url' ) ? wc_get_cart_url() : home_url( '/panier/' );
+    $count = ( function_exists( 'WC' ) && WC() && WC()->cart ) ? (int) WC()->cart->get_cart_contents_count() : 0;
+    echo '<a class="cart-link" href="' . esc_url( $url ) . '" aria-label="Voir le panier, ' . $count . ' article(s)" title="Voir le panier">';
+    echo '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>';
+    echo '<span class="cart-label">Panier</span><span class="cart-count">' . $count . '</span>';
+    echo '</a>';
 }
 
 /**

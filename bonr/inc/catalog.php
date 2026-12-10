@@ -399,6 +399,23 @@ function bonr_dernier_numero_url( $cat_slug ) {
     return $id ? get_permalink( $id ) : bonr_url( 'boutique' );
 }
 
+/** Libellé du bouton : numéro et prix réels du produit ciblé. */
+function bonr_libelle_achat( $product_id ) {
+    $num = bonr_numero_du_produit( get_the_title( $product_id ) );
+    $price = '';
+    if ( function_exists( 'wc_get_product' ) ) {
+        $product = wc_get_product( $product_id );
+        if ( $product && function_exists( 'wc_price' ) ) {
+            $price = html_entity_decode( wp_strip_all_tags( wc_price( $product->get_price() ) ), ENT_QUOTES, 'UTF-8' );
+        }
+    }
+    $label = $num ? 'Acheter le n° ' . $num : 'Acheter le numéro numérique';
+    if ( $price ) {
+        $label .= ' — ' . $price;
+    }
+    return $label . ' →';
+}
+
 /**
  * Remplace l'ancre #numeros du bouton par l'URL calculée.
  * Le libellé du bouton reste éditable dans Gutenberg : seul le href change.
@@ -409,11 +426,13 @@ add_filter( 'the_content', function ( $content ) {
     if ( strpos( $slug, 'mag-' ) !== 0 ) return $content;
 
     $cat = preg_replace( '/^mag-/', '', $slug );
-    $url = bonr_dernier_numero_url( $cat );
+    $id = bonr_dernier_numero_id( $cat );
+    $url = $id ? get_permalink( $id ) : bonr_url( 'boutique' );
+    $label = $id ? bonr_libelle_achat( $id ) : 'Voir les numéros disponibles →';
     return preg_replace_callback(
-        '/href=(["\'])#numeros\1/i',
-        function () use ( $url ) {
-            return 'href="' . esc_url( $url ) . '"';
+        '/<a([^>]*)href=(["\'])#numeros\2([^>]*)>(.*?)<\/a>/is',
+        function ( $m ) use ( $url, $label ) {
+            return '<a' . $m[1] . 'href="' . esc_url( $url ) . '"' . $m[3] . '>' . esc_html( $label ) . '</a>';
         },
         $content
     );
@@ -426,6 +445,8 @@ add_shortcode( 'bonr_dernier_numero', function ( $atts ) {
     if ( ! $cat ) {
         $cat = preg_replace( '/^mag-/', '', (string) get_post_field( 'post_name', get_the_ID() ) );
     }
-    return '<a class="btn" href="' . esc_url( bonr_dernier_numero_url( $cat ) ) . '">'
-         . esc_html( $atts['texte'] ) . '</a>';
+    $id = bonr_dernier_numero_id( $cat );
+    $url = $id ? get_permalink( $id ) : bonr_url( 'boutique' );
+    $label = $id ? bonr_libelle_achat( $id ) : $atts['texte'];
+    return '<a class="btn" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
 } );

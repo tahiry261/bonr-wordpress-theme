@@ -21,6 +21,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
     <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Afficher le menu" />
     <label class="nav-burger" for="nav-toggle" aria-label="Menu"><span></span><span></span><span></span></label>
     <?php bonr_nav(); ?>
+    <?php bonr_cart_link(); ?>
 </header>
 
 <div class="page-layout">
