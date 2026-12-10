@@ -235,3 +235,25 @@ header { position: sticky; top: 0; z-index: 90; background: #031525; }
   header .nav-burger { order: 3; margin-left: 0; }
   .cart-link .cart-label { display: none; }
 }
+
+/* 7. Panier et boutique : gouttières et actions d'achat */
+.page-layout .central-column > .wp-block-woocommerce-cart,
+.page-layout .central-column > .woocommerce {
+  max-inline-size: 1120px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 56px);
+  padding-block: 28px;
+}
+.mag-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-block-size: 44px; margin-block-start: auto;
+  padding: 8px 14px; border-radius: 22px;
+  background: #ffc34a; color: #031525;
+  font-size: 13px; font-weight: 700; line-height: 1.2;
+}
+.mag-product:hover .mag-cta { filter: brightness(.95); }
+.mag-product img { aspect-ratio: 3 / 4; object-fit: contain; }
+.mag-product h3 { text-wrap: balance; }
+@media (pointer: coarse) {
+  .mag-cta { min-inline-size: 44px; }
+}

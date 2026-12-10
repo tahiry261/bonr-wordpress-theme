@@ -173,6 +173,7 @@ function bonr_magazine_produits_shortcode( $atts ) {
         }
         $out .= '<h3>' . esc_html( get_the_title() ) . '</h3>';
         if ( $price ) $out .= '<span class="price">' . wp_kses_post( $price ) . '</span>';
+        $out .= '<span class="mag-cta">' . esc_html( bonr_cta_catalogue( get_the_ID() ) ) . '</span>';
         $out .= '</a>';
     }
     wp_reset_postdata();
@@ -213,6 +214,7 @@ function bonr_produits_shortcode( $atts ) {
         if ( has_post_thumbnail() ) $out .= get_the_post_thumbnail( null, 'medium', array( 'loading' => 'lazy' ) );
         $out .= '<h3>' . esc_html( get_the_title() ) . '</h3>';
         if ( $product ) $out .= '<span class="price">' . wp_kses_post( $product->get_price_html() ) . '</span>';
+        $out .= '<span class="mag-cta">' . esc_html( bonr_cta_catalogue( get_the_ID() ) ) . '</span>';
         $out .= '</a>';
     }
     $out .= '</div>';
@@ -279,6 +281,7 @@ function bonr_archives_shortcode( $atts ) {
             if ( has_post_thumbnail() ) $out .= get_the_post_thumbnail( null, 'medium', array( 'loading' => 'lazy' ) );
             $out .= '<h3>' . esc_html( get_the_title() ) . '</h3>';
             if ( $product ) $out .= '<span class="price">' . wp_kses_post( $product->get_price_html() ) . '</span>';
+            $out .= '<span class="mag-cta">' . esc_html( bonr_cta_catalogue( get_the_ID() ) ) . '</span>';
             $out .= '</a>';
         }
         wp_reset_postdata();
@@ -397,6 +400,12 @@ function bonr_dernier_numero_id( $cat_slug ) {
 function bonr_dernier_numero_url( $cat_slug ) {
     $id = bonr_dernier_numero_id( $cat_slug );
     return $id ? get_permalink( $id ) : bonr_url( 'boutique' );
+}
+
+/** Libellé du bouton d'achat utilisé dans les cartes du catalogue. */
+function bonr_cta_catalogue( $product_id ) {
+    $num = function_exists( 'bonr_numero_du_produit' ) ? bonr_numero_du_produit( get_the_title( $product_id ) ) : 0;
+    return $num ? 'Acheter le n° ' . $num . ' →' : 'Acheter le numéro →';
 }
 
 /** Libellé du bouton : numéro et prix réels du produit ciblé. */
