@@ -34,14 +34,43 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 </footer>
 
 <?php
-$bonr_offers = array(
-    array( 'À lire', 'Arts Magazine', 'Magritte, Dalí, les grandes expositions : plongez dans un univers où le rêve défie la réalité. Retrouvez le dossier et les découvertes de la rédaction dans votre édition numérique.', BONR_URI . '/assets/img/arts-166.png', bonr_url( 'mag-arts-magazine' ), 'Découvrir le numéro' ),
-    array( 'À écouter', 'Les Dossiers cachés', 'Des affaires troublantes, des secrets et des récits qui interrogent. Choisissez votre prochain épisode et plongez dans les dossiers de la série.', BONR_URI . '/assets/img/vignettes/dossiers-caches.png', bonr_url( 'dossiers-caches' ), 'Voir les épisodes' ),
-    array( 'Grand entretien', 'Icônes', 'Des parcours singuliers, des confidences et des conversations qui prennent le temps de raconter une vie. Explorez nos grands entretiens.', BONR_URI . '/assets/img/vignettes/icones.png', bonr_url( 'icones' ), 'Découvrir la série' ),
-    array( 'Leasing artistique', 'L’art dans votre entreprise', 'Transformez vos espaces professionnels avec une œuvre de caractère. Découvrez notre collection et demandez une proposition de leasing adaptée à votre entreprise.', BONR_URI . '/assets/img/galerie/oeuvre-03.webp', bonr_url( 'galerie' ), 'Explorer la galerie' ),
-    array( 'Le Club', 'Soutenez nos productions', 'Participez à la naissance de nouveaux récits et découvrez les privilèges du Club : avant-premières, rencontres et expériences culturelles selon les contreparties.', BONR_URI . '/assets/img/studio.png', bonr_url( 'club' ), 'Découvrir le Club' ),
-    array( 'Annonceurs', 'Faites entendre votre marque', 'Donnez une voix à votre entreprise et touchez les publics qui s’intéressent à votre univers. Découvrez nos solutions audio, presse et multicanales.', BONR_URI . '/assets/img/metric-podcast.png', bonr_url( 'audience' ), 'Voir les offres' ),
+$bonr_magazines_offres = array(
+    'arts-magazine'            => 'Arts Magazine',
+    'artistes'                 => 'Artistes',
+    'carnets-de-voyage'        => 'Carnets de voyage',
+    'enquetes-criminelles'     => 'Enquêtes Criminelles',
+    'food'                     => 'Food',
+    'histoires-criminelles'    => 'Histoires Criminelles',
+    'les-mysteres-de-lhistoire'=> 'Les Mystères de l’Histoire',
+    'retro'                    => 'Rétro',
+    'vivadeco'                 => 'VivaDéco',
 );
+$bonr_offres = array();
+foreach ( $bonr_magazines_offres as $cat => $label ) {
+    $pid = function_exists( 'bonr_dernier_numero_id' ) ? bonr_dernier_numero_id( $cat ) : 0;
+    if ( ! $pid ) continue;
+    $title = get_the_title( $pid );
+    $num   = function_exists( 'bonr_numero_du_produit' ) ? bonr_numero_du_produit( $title ) : 0;
+    $image = has_post_thumbnail( $pid )
+        ? get_the_post_thumbnail_url( $pid, 'medium' )
+        : bonr_cover_fallback( $cat );
+    $price = '';
+    if ( function_exists( 'wc_get_product' ) ) {
+        $product = wc_get_product( $pid );
+        if ( $product ) $price = wp_strip_all_tags( html_entity_decode( $product->get_price_html(), ENT_QUOTES, 'UTF-8' ) );
+    }
+    $bonr_offres[] = array(
+        'À lire',
+        $label . ( $num ? ' n° ' . (int) $num : '' ),
+        'Découvrez le dernier numéro de ' . $label . ' dans votre édition numérique.' . ( $price ? ' — ' . $price : '' ),
+        $image,
+        get_permalink( $pid ),
+        'Découvrir le numéro',
+    );
+}
+if ( ! $bonr_offres ) {
+    $bonr_offres[] = array( 'À lire', 'Arts Magazine', 'Découvrez le dernier numéro d’Arts Magazine dans votre édition numérique.', BONR_URI . '/assets/img/arts-166.png', bonr_url( 'mag-arts-magazine' ), 'Découvrir le numéro' );
+}
 ?>
 <dialog id="offer-dialog" class="offer-dialog" closedby="any" aria-label="Suggestion B ON R"></dialog>
 <script>
