@@ -75,7 +75,7 @@ if ( ! $bonr_offres ) {
 <dialog id="offer-dialog" class="offer-dialog" closedby="any" aria-label="Suggestion B ON R"></dialog>
 <script>
 (function(){
-  var offres = <?php echo wp_json_encode( $bonr_offers, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>;
+  var offres = <?php echo wp_json_encode( $bonr_offres, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE ); ?>;
   var dialog = document.getElementById('offer-dialog');
   var dernier = -1;
   var timer;

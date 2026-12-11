@@ -356,3 +356,13 @@ header { position: sticky; top: 0; z-index: 90; background: #031525; }
   .offer-dialog .offer-visual img { block-size: 140px; }
   .offer-dialog .offer-body { padding: 18px 18px 22px; }
 }
+
+/* 12. Accueil : relief de la carte « dernier numéro » sur fond photo */
+@media (min-width: 900px) {
+  body.homepage .right-rail.homepage-rail .featured {
+    border: 1px solid #ffc34a55;
+    border-radius: 16px;
+    background: linear-gradient(160deg, #0b1118, #05080d);
+    box-shadow: 0 22px 55px #000b, 0 0 0 1px #ffffff12, inset 0 1px 0 #ffffff1f;
+  }
+}
