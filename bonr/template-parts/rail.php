@@ -1,10 +1,10 @@
 <?php
 /**
- * Colonne latérale — cartes éditoriales dynamiques.
+ * Colonne latérale.
  *
- * Trois cartes « dernier numéro » (données WooCommerce) et une carte
- * « à lire dans le Journal ». Sur mobile, l'ensemble devient un carrousel
- * à défilement natif avec snap, contrôles et annonce de position.
+ * Accueil : une seule carte, le dernier numéro d'Arts Magazine, avec contenu
+ * pleine largeur. Autres pages : carrousel dynamique conservé + les deux blocs
+ * éditoriaux de la maquette (activités médias et galerie d'art).
  */
 if ( ! defined( 'ABSPATH' ) ) exit;
 
@@ -12,15 +12,17 @@ $bonr_has_highlight = is_active_sidebar( 'bonr-rail-highlight' );
 $bonr_has_extra     = is_active_sidebar( 'bonr-rail-extra' );
 
 $bonr_magazines = array(
-    'arts-magazine'       => 'Arts Magazine',
+    'arts-magazine'        => 'Arts Magazine',
     'enquetes-criminelles' => 'Enquêtes Criminelles',
     'vivadeco'             => 'VivaDéco',
 );
 
-$bonr_cards = array();
-foreach ( $bonr_magazines as $slug => $label ) {
+/** Construit une carte numéro à partir d'une catégorie magazine. */
+function bonr_rail_card_pour_magazine( $slug, $label ) {
     $pid = function_exists( 'bonr_dernier_numero_id' ) ? bonr_dernier_numero_id( $slug ) : 0;
-    if ( ! $pid ) continue;
+    if ( ! $pid ) {
+        return null;
+    }
     $title = get_the_title( $pid );
     $num   = function_exists( 'bonr_numero_du_produit' ) ? bonr_numero_du_produit( $title ) : 0;
     $thumb = has_post_thumbnail( $pid )
@@ -29,9 +31,11 @@ foreach ( $bonr_magazines as $slug => $label ) {
     $price = '';
     if ( function_exists( 'wc_get_product' ) ) {
         $product = wc_get_product( $pid );
-        if ( $product ) $price = wp_strip_all_tags( html_entity_decode( $product->get_price_html(), ENT_QUOTES, 'UTF-8' ) );
+        if ( $product ) {
+            $price = wp_strip_all_tags( html_entity_decode( $product->get_price_html(), ENT_QUOTES, 'UTF-8' ) );
+        }
     }
-    $bonr_cards[] = array(
+    return array(
         'eyebrow' => 'DERNIER NUMÉRO',
         'heading' => $label . ( $num ? ' n° ' . (int) $num : '' ),
         'image'   => $thumb,
@@ -39,6 +43,38 @@ foreach ( $bonr_magazines as $slug => $label ) {
         'link'    => get_permalink( $pid ),
         'cta'     => $num ? 'Acheter le n° ' . (int) $num . ' →' : 'Découvrir le magazine →',
     );
+}
+
+/* -------------------------------------------------------------------------
+ * ACCUEIL : une seule carte en haut à droite, le reste en pleine largeur.
+ * ---------------------------------------------------------------------- */
+if ( is_front_page() ) :
+    $bonr_home_card = bonr_rail_card_pour_magazine( 'arts-magazine', 'Arts Magazine' );
+    if ( $bonr_home_card ) : ?>
+        <aside class="right-rail homepage-rail">
+            <article class="featured rail-card">
+                <span class="eyebrow"><?php echo esc_html( $bonr_home_card['eyebrow'] ); ?></span>
+                <a href="<?php echo esc_url( $bonr_home_card['link'] ); ?>">
+                    <div class="book-mockup"><?php echo $bonr_home_card['image']; ?></div>
+                    <strong><?php echo esc_html( $bonr_home_card['heading'] ); ?></strong>
+                    <span><?php echo esc_html( $bonr_home_card['detail'] ); ?></span>
+                    <span class="rail-cta"><?php echo esc_html( $bonr_home_card['cta'] ); ?></span>
+                </a>
+            </article>
+        </aside>
+    <?php endif;
+    return;
+endif;
+
+/* -------------------------------------------------------------------------
+ * AUTRES PAGES : carrousel existant + deux blocs de la maquette.
+ * ---------------------------------------------------------------------- */
+$bonr_cards = array();
+foreach ( $bonr_magazines as $slug => $label ) {
+    $card = bonr_rail_card_pour_magazine( $slug, $label );
+    if ( $card ) {
+        $bonr_cards[] = $card;
+    }
 }
 
 $bonr_post = get_posts( array( 'post_type' => 'post', 'posts_per_page' => 1 ) );

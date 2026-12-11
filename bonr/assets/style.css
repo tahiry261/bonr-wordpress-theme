@@ -295,3 +295,64 @@ header { position: sticky; top: 0; z-index: 90; background: #031525; }
 @media(max-width:899px){
   .rail-carousel-track{display:flex;gap:16px;padding-block:8px 14px}
 }
+
+/* 10. Accueil : une seule carte à droite, contenu pleine largeur */
+@media (min-width: 900px) {
+  body.homepage .page-layout { display: block; position: relative; }
+  body.homepage .central-column { inline-size: 100%; }
+  body.homepage .right-rail.homepage-rail {
+    position: absolute; inset-block-start: 70px; inset-inline-end: 4%;
+    inline-size: 270px; max-inline-size: 24vw; z-index: 4; padding: 0;
+  }
+  body.homepage .reference-hero,
+  body.homepage .photo-metrics,
+  body.homepage .home-content { inline-size: 100%; }
+  body.homepage .hero { padding-inline-end: 22%; }
+}
+@media (max-width: 899px) {
+  body.homepage .right-rail.homepage-rail {
+    position: static; inline-size: 100%; max-inline-size: none;
+    display: block; padding: 10px 4% 0;
+  }
+  body.homepage .right-rail.homepage-rail .featured { max-inline-size: 320px; margin-inline: auto; }
+}
+
+/* 11. Pop-up « À la une » — maquette V9, tirage aléatoire */
+.offer-dialog {
+  position: relative;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  text-align: center;
+  border: 1px solid #d4ae62;
+  border-radius: 14px;
+  background: #07182b;
+  color: #fff;
+}
+.offer-dialog:modal { overscroll-behavior: contain; }
+.offer-dialog::backdrop { overflow: hidden; overscroll-behavior: contain; }
+.offer-dialog .offer-close {
+  position: absolute; inset-block-start: 12px; inset-inline-end: 12px; z-index: 3;
+  min-inline-size: 38px; min-block-size: 38px; padding: 0;
+  border-radius: 50%; border: 0; background: #fff; color: #07182b;
+  font-size: 20px; font-weight: 900; line-height: 1; cursor: pointer;
+}
+.offer-dialog .offer-visual { min-block-size: 220px; background: #05070a; }
+.offer-dialog .offer-visual img {
+  max-inline-size: 100%; block-size: 180px; object-fit: contain;
+  background: transparent; filter: drop-shadow(7px 12px 9px #0009);
+  aspect-ratio: 2 / 3;
+}
+.offer-dialog .offer-body { padding: 18px 26px 24px; }
+.offer-dialog .offer-body small { color: #ffc84c; letter-spacing: 2px; font-weight: 800; }
+.offer-dialog .offer-body h2 { font-size: clamp(24px, 5vw, 30px); margin: 8px 0 12px; }
+.offer-dialog .offer-body p { max-inline-size: 44ch; margin: 12px auto 20px; line-height: 1.6; color: #d7e0ea; }
+.offer-dialog .offer-stop {
+  display: block; margin: 14px auto 0; padding: 10px;
+  background: transparent; color: #fff; text-decoration: underline;
+  font-size: 13px; cursor: pointer;
+}
+@media (max-width: 600px) {
+  .offer-dialog .offer-visual { min-block-size: 160px; padding: 24px 18px 10px; }
+  .offer-dialog .offer-visual img { block-size: 140px; }
+  .offer-dialog .offer-body { padding: 18px 18px 22px; }
+}
