@@ -41,13 +41,11 @@ function bonr_depot_cle( $regenerer = false ) {
 function bonr_depot_dossier() {
     $up  = wp_upload_dir();
     $dir = trailingslashit( $up['basedir'] ) . 'woocommerce_uploads/' . BONR_DEPOT_SOUS_DOSSIER;
-    $url = trailingslashit( $up['baseurl'] ) . 'woocommerce_uploads/' . BONR_DEPOT_SOUS_DOSSIER;
 
-    // Derrière le proxy O2Switch, is_ssl() peut être faux alors que le site est
-    // en HTTPS : on aligne l'URL stockée sur le schéma public du site, sinon
-    // WooCommerce ne retrouve plus le fichier au moment du téléchargement.
-    $scheme = wp_parse_url( home_url(), PHP_URL_SCHEME );
-    $url    = set_url_scheme( $url, $scheme ? $scheme : 'https' );
+    // L'URL doit reprendre exactement le schéma de wp_upload_dir() : WooCommerce
+    // résout le chemin disque en comparant l'URL stockée à cette base. Un
+    // « https » forcé ici fait échouer la validation « répertoire approuvé ».
+    $url = trailingslashit( $up['baseurl'] ) . 'woocommerce_uploads/' . BONR_DEPOT_SOUS_DOSSIER;
 
     if ( ! is_dir( $dir ) ) {
         wp_mkdir_p( $dir );
