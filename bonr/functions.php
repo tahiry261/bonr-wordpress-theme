@@ -6,11 +6,12 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BONR_VERSION', '1.9.5' );
+define( 'BONR_VERSION', '1.9.6' );
 define( 'BONR_URI', get_template_directory_uri() );
 define( 'BONR_PATH', get_template_directory() );
 
 require_once BONR_PATH . '/inc/catalog.php';
+require_once BONR_PATH . '/inc/depot-pdf.php';
 require_once BONR_PATH . '/inc/performance.php';
 require_once BONR_PATH . '/inc/updater.php';
 
