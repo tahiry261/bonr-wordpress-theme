@@ -125,11 +125,19 @@ function bonr_depot_produit( $reference ) {
  * @return array|WP_Error
  */
 function bonr_depot_enregistrer( $fichier, $reference, $titre = '', $remplacer = true, $source = 'api' ) {
-    if ( empty( $fichier['tmp_name'] ) || ! is_uploaded_file( $fichier['tmp_name'] ) ) {
+    if ( empty( $fichier['tmp_name'] ) || ( empty( $fichier['temporaire'] ) && ! is_uploaded_file( $fichier['tmp_name'] ) ) ) {
         return new WP_Error( 'bonr_depot_fichier', 'Aucun fichier reçu (champ « fichier »).', array( 'status' => 400 ) );
     }
     if ( ! empty( $fichier['error'] ) ) {
         return new WP_Error( 'bonr_depot_fichier', 'Échec de l’envoi (code ' . (int) $fichier['error'] . ').', array( 'status' => 400 ) );
+    }
+    if ( ! empty( $fichier['temporaire'] ) ) {
+        $chemin_temporaire = $fichier['tmp_name'];
+        register_shutdown_function( function () use ( $chemin_temporaire ) {
+            if ( $chemin_temporaire && file_exists( $chemin_temporaire ) ) {
+                @unlink( $chemin_temporaire );
+            }
+        } );
     }
 
     $taille = (int) filesize( $fichier['tmp_name'] );
@@ -344,10 +352,66 @@ function bonr_depot_rest_autorisation( WP_REST_Request $request ) {
     );
 }
 
+/**
+ * Fichier entrant, quel que soit le mode d'envoi.
+ *
+ * Le pare-feu O2Switch (TigerProtect) supprime les pièces jointes multipart
+ * destinées aux routes REST personnalisées : la requête arrive alors sans
+ * $_FILES. On accepte donc trois formes, dans cet ordre :
+ *   1. multipart, champ « fichier » ;
+ *   2. corps brut (Content-Type: application/pdf) ;
+ *   3. champ texte « fichier_base64 ».
+ *
+ * @return array|WP_Error Entrée de type $_FILES.
+ */
+function bonr_depot_fichier_entrant( WP_REST_Request $request ) {
+    $fichiers = $request->get_file_params();
+    if ( ! empty( $fichiers['fichier']['tmp_name'] ) ) {
+        return $fichiers['fichier'];
+    }
+
+    $base64 = (string) $request->get_param( 'fichier_base64' );
+    if ( '' !== $base64 ) {
+        $donnees = base64_decode( preg_replace( '/\s+/', '', $base64 ), true );
+        if ( false === $donnees ) {
+            return new WP_Error( 'bonr_depot_fichier', 'Contenu base64 invalide.', array( 'status' => 400 ) );
+        }
+    } else {
+        $donnees = (string) $request->get_body();
+    }
+
+    if ( '' === $donnees ) {
+        return new WP_Error(
+            'bonr_depot_fichier',
+            'Aucun fichier reçu : envoyez le PDF en corps brut (Content-Type: application/pdf), en multipart (champ « fichier ») ou en base64 (champ « fichier_base64 »).',
+            array( 'status' => 400 )
+        );
+    }
+
+    $temporaire = wp_tempnam( 'bonr-depot.pdf' );
+    if ( ! $temporaire ) {
+        return new WP_Error( 'bonr_depot_ecriture', 'Impossible de créer un fichier temporaire.', array( 'status' => 500 ) );
+    }
+    if ( false === file_put_contents( $temporaire, $donnees ) ) {
+        @unlink( $temporaire );
+        return new WP_Error( 'bonr_depot_ecriture', 'Impossible d’écrire le fichier temporaire.', array( 'status' => 500 ) );
+    }
+
+    return array(
+        'tmp_name'   => $temporaire,
+        'error'      => 0,
+        'size'       => strlen( $donnees ),
+        'name'       => 'depot.pdf',
+        'temporaire' => true,
+    );
+}
+
 /** Réception d'un PDF envoyé par l'automatisation. */
 function bonr_depot_rest( WP_REST_Request $request ) {
-    $fichiers = $request->get_file_params();
-    $fichier  = isset( $fichiers['fichier'] ) ? $fichiers['fichier'] : null;
+    $fichier = bonr_depot_fichier_entrant( $request );
+    if ( is_wp_error( $fichier ) ) {
+        return $fichier;
+    }
 
     $remplacer = strtolower( (string) $request->get_param( 'remplacer' ) );
     $remplacer = ! in_array( $remplacer, array( '0', 'false', 'no', 'non' ), true );
