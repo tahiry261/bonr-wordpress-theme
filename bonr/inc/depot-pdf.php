@@ -417,27 +417,35 @@ function bonr_depot_fichier_entrant( WP_REST_Request $request ) {
 
 /** Réception d'un PDF envoyé par l'automatisation. */
 function bonr_depot_rest( WP_REST_Request $request ) {
-    $fichier = bonr_depot_fichier_entrant( $request );
-    if ( is_wp_error( $fichier ) ) {
-        return $fichier;
+    try {
+        $fichier = bonr_depot_fichier_entrant( $request );
+        if ( is_wp_error( $fichier ) ) {
+            return $fichier;
+        }
+
+        $remplacer = strtolower( (string) $request->get_param( 'remplacer' ) );
+        $remplacer = ! in_array( $remplacer, array( '0', 'false', 'no', 'non' ), true );
+
+        $resultat = bonr_depot_enregistrer(
+            $fichier,
+            (string) $request->get_param( 'produit' ),
+            (string) $request->get_param( 'titre' ),
+            $remplacer,
+            'api'
+        );
+
+        if ( is_wp_error( $resultat ) ) {
+            return $resultat;
+        }
+
+        return new WP_REST_Response( $resultat, 201 );
+    } catch ( Throwable $e ) {
+        return new WP_Error(
+            'bonr_depot_exception',
+            $e->getMessage() . ' @ ' . basename( $e->getFile() ) . ':' . $e->getLine(),
+            array( 'status' => 500 )
+        );
     }
-
-    $remplacer = strtolower( (string) $request->get_param( 'remplacer' ) );
-    $remplacer = ! in_array( $remplacer, array( '0', 'false', 'no', 'non' ), true );
-
-    $resultat = bonr_depot_enregistrer(
-        $fichier,
-        (string) $request->get_param( 'produit' ),
-        (string) $request->get_param( 'titre' ),
-        $remplacer,
-        'api'
-    );
-
-    if ( is_wp_error( $resultat ) ) {
-        return $resultat;
-    }
-
-    return new WP_REST_Response( $resultat, 201 );
 }
 
 /* -------------------------------------------------------------------------
