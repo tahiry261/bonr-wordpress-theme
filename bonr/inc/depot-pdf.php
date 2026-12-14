@@ -43,6 +43,12 @@ function bonr_depot_dossier() {
     $dir = trailingslashit( $up['basedir'] ) . 'woocommerce_uploads/' . BONR_DEPOT_SOUS_DOSSIER;
     $url = trailingslashit( $up['baseurl'] ) . 'woocommerce_uploads/' . BONR_DEPOT_SOUS_DOSSIER;
 
+    // Derrière le proxy O2Switch, is_ssl() peut être faux alors que le site est
+    // en HTTPS : on aligne l'URL stockée sur le schéma public du site, sinon
+    // WooCommerce ne retrouve plus le fichier au moment du téléchargement.
+    $scheme = wp_parse_url( home_url(), PHP_URL_SCHEME );
+    $url    = set_url_scheme( $url, $scheme ? $scheme : 'https' );
+
     if ( ! is_dir( $dir ) ) {
         wp_mkdir_p( $dir );
         @file_put_contents(
@@ -58,8 +64,11 @@ function bonr_depot_dossier() {
 /** Chemin disque d'une URL de téléchargement, ou '' si hors du site. */
 function bonr_depot_chemin_local( $url ) {
     $up = wp_upload_dir();
-    if ( $url && 0 === strpos( $url, $up['baseurl'] ) ) {
-        return str_replace( $up['baseurl'], $up['basedir'], $url );
+    // Comparaison sur le chemin seul : le schéma peut différer selon le proxy.
+    $chemin = wp_parse_url( $url, PHP_URL_PATH );
+    $base   = wp_parse_url( $up['baseurl'], PHP_URL_PATH );
+    if ( $chemin && $base && 0 === strpos( $chemin, $base ) ) {
+        return $up['basedir'] . substr( $chemin, strlen( $base ) );
     }
     return '';
 }
