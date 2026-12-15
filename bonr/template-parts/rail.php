@@ -19,12 +19,12 @@ $bonr_magazines = array(
 
 /** Construit une carte numéro à partir d'une catégorie magazine. */
 function bonr_rail_card_pour_magazine( $slug, $label ) {
-    $pid = function_exists( 'bonr_dernier_numero_id' ) ? bonr_dernier_numero_id( $slug ) : 0;
+    $pid = function_exists( 'bonr_dernier_produit_magazine' ) ? bonr_dernier_produit_magazine( $slug ) : 0;
     if ( ! $pid ) {
         return null;
     }
     $title = get_the_title( $pid );
-    $num   = function_exists( 'bonr_numero_du_produit' ) ? bonr_numero_du_produit( $title ) : 0;
+    $num   = function_exists( 'bonr_numero_produit_affiche' ) ? bonr_numero_produit_affiche( $pid, $title ) : 0;
     $thumb = has_post_thumbnail( $pid )
         ? get_the_post_thumbnail( $pid, 'medium', array( 'loading' => 'lazy', 'alt' => esc_attr( $title ) ) )
         : '<img src="' . esc_url( bonr_cover_fallback( $slug ) ) . '" alt="' . esc_attr( $title ) . '" loading="lazy" />';

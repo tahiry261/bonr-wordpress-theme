@@ -6,7 +6,7 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-define( 'BONR_VERSION', '2.0.0' );
+define( 'BONR_VERSION', '2.1.0' );
 define( 'BONR_URI', get_template_directory_uri() );
 define( 'BONR_PATH', get_template_directory() );
 
@@ -14,6 +14,8 @@ require_once BONR_PATH . '/inc/catalog.php';
 require_once BONR_PATH . '/inc/depot-pdf.php';
 require_once BONR_PATH . '/inc/performance.php';
 require_once BONR_PATH . '/inc/updater.php';
+require_once BONR_PATH . '/inc/customizer.php';
+require_once BONR_PATH . '/inc/home-sections.php';
 
 add_action( 'after_setup_theme', function () {
     add_theme_support( 'title-tag' );

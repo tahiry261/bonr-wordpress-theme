@@ -90,14 +90,11 @@ nav > a.nav-current { border-bottom: 3px solid #ffc34a; }
 .sophie[open] { width: min(390px, calc(100vw - 36px)); }
 footer { min-height: 0; }
 
-/* 3. Bandeaux pleine largeur (la colonne centrale fait 83 % du grid) */
-@media (min-width: 900px) {
-  .page-layout .central-column > .reference-strip,
-  .page-layout .central-column > .home-club-new,
-  .page-layout .central-column > .partner-preview {
-    width: 120.4819277%;
-  }
-}
+/* 3. Bandeaux pleine largeur.
+   L'ancien facteur 120,48 % compensait une colonne centrale à 83 %.
+   La colonne occupe désormais 100 % : cette règle créait un débordement
+   et un espace vide à droite. Les nouveaux bandeaux portent leurs propres
+   classes et occupent naturellement toute la largeur. */
 
 /* 4. Bandeau B TV du pied de page */
 .tv-footer { display: block; line-height: 0; background: #031525; }
@@ -365,4 +362,112 @@ header { position: sticky; top: 0; z-index: 90; background: #031525; }
     background: linear-gradient(160deg, #0b1118, #05080d);
     box-shadow: 0 22px 55px #000b, 0 0 0 1px #ffffff12, inset 0 1px 0 #ffffff1f;
   }
+}
+
+/* ------------------------------------------------------------------
+   13. Accueil éditable (décembre 2026)
+   Les fonds sont des photos HD, les textes et boutons sont de vrais
+   éléments HTML pilotés par Apparence → Personnaliser.
+   ------------------------------------------------------------------ */
+html, body { overflow-x: clip; }
+body.homepage .bonr-hero {
+  position: relative; inline-size: 100%; box-sizing: border-box;
+  min-block-size: clamp(320px, 34vw, 470px);
+  display: flex; align-items: center;
+  padding: clamp(28px, 4vw, 64px) 4%;
+  background-size: cover; background-repeat: no-repeat; color: #fff;
+}
+.bonr-hero-inner { max-inline-size: 780px; }
+.bonr-kicker {
+  margin: 0; color: #ffc84c; font-size: clamp(11px, 1.25vw, 15px);
+  letter-spacing: .22em; text-transform: uppercase; font-weight: 800;
+}
+.bonr-hero h1 {
+  margin: .22em 0 .3em; font-size: clamp(38px, 5.2vw, 76px);
+  line-height: 1.02; letter-spacing: -.045em; font-weight: 800;
+  text-wrap: balance;
+}
+.bonr-hero h1 em { font-style: normal; color: var(--gold); }
+.bonr-tagline {
+  margin: 0 0 22px; font-size: clamp(14px, 1.8vw, 24px);
+  letter-spacing: -.01em; color: #e7edf5;
+}
+.btn-outline { background: transparent; border: 1px solid #fff; color: #fff; }
+.bonr-metrics {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  inline-size: 100%; gap: 3px; background: #fff;
+}
+.bonr-metrics a {
+  display: block; min-inline-size: 0; background: #04182c; color: #fff;
+  text-decoration: none; text-align: center; padding-block-end: 12px;
+}
+.bonr-metrics img {
+  inline-size: 100%; block-size: clamp(90px, 10vw, 150px);
+  object-fit: cover; display: block; filter: brightness(.78);
+}
+.bonr-metrics strong {
+  display: block; margin-top: 8px; font-size: clamp(14px, 2.1vw, 26px);
+  letter-spacing: -.5px;
+}
+.bonr-metrics small {
+  display: block; padding: 2px 8px; font-size: clamp(11px, 1.35vw, 17px);
+  color: #dbe4ef;
+}
+body.homepage .home-content { inline-size: 100%; }
+body.homepage .bonr-tv {
+  position: relative; inline-size: 100%; box-sizing: border-box;
+  min-block-size: clamp(190px, 20vw, 290px);
+  display: flex; align-items: center;
+  padding: clamp(20px, 2.6vw, 40px) 4%;
+  background-size: cover; background-repeat: no-repeat; color: #fff;
+}
+.bonr-tv-inner { max-inline-size: 820px; }
+.bonr-tv-brand {
+  margin: 0 0 6px; font-size: clamp(42px, 6.4vw, 90px);
+  font-weight: 800; letter-spacing: -.06em; line-height: .95;
+}
+.bonr-tv-brand::first-letter { color: var(--gold); }
+.bonr-tv-line {
+  margin: 2px 0; font-size: clamp(15px, 2vw, 28px);
+  letter-spacing: -.02em; color: #f0f4fa;
+}
+.bonr-tv .btn { margin-block-start: 16px; }
+body.homepage .bonr-club {
+  inline-size: 100%; box-sizing: border-box;
+  display: flex; align-items: center; gap: clamp(18px, 4vw, 56px);
+  min-block-size: clamp(280px, 30vw, 420px);
+  padding: clamp(24px, 3vw, 48px) 4%;
+  background-size: cover; background-repeat: no-repeat; color: #fff;
+}
+.bonr-club-portrait {
+  flex: 0 0 auto; inline-size: min(30%, 300px); margin: 0;
+  text-align: center; filter: drop-shadow(0 12px 20px #0009);
+}
+.bonr-club-portrait img {
+  display: block; inline-size: auto; max-inline-size: 100%;
+  max-block-size: var(--bonr-portrait-h, 210px);
+  object-fit: contain; margin-inline: auto;
+}
+.bonr-club-portrait figcaption {
+  background: #07182bbd; padding: 6px 8px; font-size: clamp(10px, 1vw, 13px);
+  line-height: 1.35;
+}
+.bonr-club-text { min-inline-size: 0; max-inline-size: 760px; }
+.bonr-club-text h2 {
+  margin: .12em 0 .25em; font-size: clamp(30px, 4.6vw, 62px);
+  text-transform: uppercase; letter-spacing: -.035em; line-height: 1.05;
+}
+.bonr-club-text p { margin: 8px 0; font-size: clamp(13px, 1.5vw, 19px); line-height: 1.5; }
+.bonr-club-text .btn { margin-block-start: 14px; }
+.bonr-partners { background: #fff; text-align: center; padding: 12px 4%; }
+.bonr-partners p { font-size: 12px; margin: 8px; }
+.bonr-partners img { inline-size: 100%; max-inline-size: 1120px; display: block; margin-inline: auto; }
+@media (max-width: 700px) {
+  body.homepage .bonr-hero, body.homepage .bonr-tv, body.homepage .bonr-club {
+    padding-inline: 5%;
+  }
+  .bonr-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.homepage .bonr-club { display: block; }
+  .bonr-club-portrait { inline-size: min(62%, 260px); margin: 0 auto 16px; }
+  .bonr-club-text h2 { font-size: 30px; }
 }

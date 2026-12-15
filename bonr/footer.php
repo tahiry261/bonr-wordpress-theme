@@ -47,10 +47,10 @@ $bonr_magazines_offres = array(
 );
 $bonr_offres = array();
 foreach ( $bonr_magazines_offres as $cat => $label ) {
-    $pid = function_exists( 'bonr_dernier_numero_id' ) ? bonr_dernier_numero_id( $cat ) : 0;
+    $pid = function_exists( 'bonr_dernier_produit_magazine' ) ? bonr_dernier_produit_magazine( $cat ) : 0;
     if ( ! $pid ) continue;
     $title = get_the_title( $pid );
-    $num   = function_exists( 'bonr_numero_du_produit' ) ? bonr_numero_du_produit( $title ) : 0;
+    $num   = function_exists( 'bonr_numero_produit_affiche' ) ? bonr_numero_produit_affiche( $pid, $title ) : 0;
     $image = has_post_thumbnail( $pid )
         ? get_the_post_thumbnail_url( $pid, 'medium' )
         : bonr_cover_fallback( $cat );
