@@ -26,9 +26,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;
     </form>
     <div aria-live="polite" id="answers"></div>
   </details>
-  <p class="bonr-footer-brand"><b>B ON R</b> · Podcasts · Presse · TV <span>Maquette de préproduction — partenaires et audiences à confirmer.</span></p>
   <?php echo bonr_footer_links(); ?>
   <?php echo bonr_footer_socials(); ?>
+  <p class="bonr-footer-copy"><?php echo esc_html( bonr_home( 'footer_copyright' ) ); ?></p>
 </footer>
 
 <?php

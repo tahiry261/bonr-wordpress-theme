@@ -86,6 +86,7 @@ function bonr_home_defaults() {
         'footer_link_5_url'   => home_url( '/audience/' ),
         'footer_link_6_label' => 'La boutique',
         'footer_link_6_url'   => home_url( '/boutique/' ),
+        'footer_copyright'    => 'Copyright 2027',
 
         // Pied de page — réseaux sociaux (repris des comptes historiques Axala).
         'social_facebook'  => 'https://www.facebook.com/vivadecomagazine/',
@@ -269,6 +270,7 @@ add_action( 'customize_register', function ( $wp_customize ) {
         $text( 'footer_link_' . $n . '_label', 'Lien ' . $n . ' — libellé', 'bonr_footer_links' );
         $link( 'footer_link_' . $n . '_url', 'Lien ' . $n . ' — URL', 'bonr_footer_links' );
     }
+    $text( 'footer_copyright', 'Mention de copyright (tout en bas)', 'bonr_footer_links' );
     $link( 'social_facebook', 'Facebook', 'bonr_footer_social' );
     $link( 'social_instagram', 'Instagram', 'bonr_footer_social' );
     $link( 'social_linkedin', 'LinkedIn (facultatif)', 'bonr_footer_social' );
