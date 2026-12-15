@@ -20,13 +20,16 @@ function bonr_numero_produit_affiche( $product_id, $title = '' ) {
     if ( ! $title ) {
         $title = (string) get_the_title( $product_id );
     }
+    // WooCommerce renvoie parfois le tiret cadratin encodé (&#8211;) : sans
+    // décodage, le « # » de l'entité est pris pour un numéro de magazine.
+    $title = html_entity_decode( $title, ENT_QUOTES, 'UTF-8' );
     if ( preg_match( '/abonnement|int[eé]gral|offre\s+digital|\b1\s*an\b|\b2\s*ans\b|6\s*num[eé]ros/ui', $title ) ) {
         return 0;
     }
     if ( preg_match( '/n\s*[\x{00B0}\x{00BA}o]?\s*(\d{1,3})/ui', $title, $m ) ) {
         return (int) $m[1];
     }
-    if ( preg_match( '/#\s*(\d{1,3})/u', $title, $m ) ) {
+    if ( preg_match( '/(?<!&)#\s*(\d{1,3})\b/u', $title, $m ) ) {
         return (int) $m[1];
     }
     if ( preg_match( '/\b(\d{1,3})\b/u', $title, $m ) ) {
