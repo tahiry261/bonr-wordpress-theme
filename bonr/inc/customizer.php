@@ -73,6 +73,26 @@ function bonr_home_defaults() {
         'club_button'     => 'Je deviens mécène →',
         'club_link'       => home_url( '/club/' ),
 
+        // Pied de page — liens utiles.
+        'footer_link_1_label' => 'Contact',
+        'footer_link_1_url'   => home_url( '/contact/' ),
+        'footer_link_2_label' => 'CGV',
+        'footer_link_2_url'   => home_url( '/cgv/' ),
+        'footer_link_3_label' => 'Mentions légales',
+        'footer_link_3_url'   => home_url( '/mentions-legales/' ),
+        'footer_link_4_label' => 'Confidentialité',
+        'footer_link_4_url'   => home_url( '/confidentialite/' ),
+        'footer_link_5_label' => 'Publicité',
+        'footer_link_5_url'   => home_url( '/audience/' ),
+        'footer_link_6_label' => 'La boutique',
+        'footer_link_6_url'   => home_url( '/boutique/' ),
+
+        // Pied de page — réseaux sociaux (repris des comptes historiques Axala).
+        'social_facebook'  => 'https://www.facebook.com/vivadecomagazine/',
+        'social_instagram' => 'https://www.instagram.com/artsmagazine.mag/',
+        'social_linkedin'  => '',
+        'social_youtube'   => '',
+
         // Partenaires (masqués tant que les accords ne sont pas confirmés).
         'partners_show'   => false,
         'partners_text'   => 'Partenaires sollicités — visuels de maquette, non contractuels',
@@ -113,7 +133,9 @@ add_action( 'customize_register', function ( $wp_customize ) {
         'bonr_home_press'    => __( '4. Magazines', 'bonr' ),
         'bonr_home_tv'       => __( '5. Bandeau B TV', 'bonr' ),
         'bonr_home_club'     => __( '6. Club des Mécènes', 'bonr' ),
-        'bonr_home_partners' => __( '7. Partenaires', 'bonr' ),
+        'bonr_footer_links'  => __( '7. Pied de page — liens utiles', 'bonr' ),
+        'bonr_footer_social' => __( '8. Pied de page — réseaux sociaux', 'bonr' ),
+        'bonr_home_partners' => __( '9. Partenaires', 'bonr' ),
     );
     $i = 0;
     foreach ( $sections as $id => $label ) {
@@ -241,6 +263,16 @@ add_action( 'customize_register', function ( $wp_customize ) {
     $text( 'club_perks', 'Avantages', 'bonr_home_club' );
     $text( 'club_button', 'Libellé du bouton', 'bonr_home_club' );
     $link( 'club_link', 'Lien du bouton', 'bonr_home_club' );
+
+    // Pied de page — liens utiles et réseaux sociaux.
+    for ( $n = 1; $n <= 6; $n++ ) {
+        $text( 'footer_link_' . $n . '_label', 'Lien ' . $n . ' — libellé', 'bonr_footer_links' );
+        $link( 'footer_link_' . $n . '_url', 'Lien ' . $n . ' — URL', 'bonr_footer_links' );
+    }
+    $link( 'social_facebook', 'Facebook', 'bonr_footer_social' );
+    $link( 'social_instagram', 'Instagram', 'bonr_footer_social' );
+    $link( 'social_linkedin', 'LinkedIn (facultatif)', 'bonr_footer_social' );
+    $link( 'social_youtube', 'YouTube (facultatif)', 'bonr_footer_social' );
 
     // Partenaires.
     $wp_customize->add_setting( 'bonr_partners_show', array(

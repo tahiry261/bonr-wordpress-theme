@@ -414,7 +414,7 @@ body.homepage .bonr-hero {
   color: #dbe4ef;
 }
 body.homepage .home-content { inline-size: 100%; }
-body.homepage .bonr-tv {
+.bonr-tv {
   position: relative; inline-size: 100%; box-sizing: border-box;
   min-block-size: clamp(190px, 20vw, 290px);
   display: flex; align-items: center;
@@ -462,8 +462,20 @@ body.homepage .bonr-club {
 .bonr-partners { background: #fff; text-align: center; padding: 12px 4%; }
 .bonr-partners p { font-size: 12px; margin: 8px; }
 .bonr-partners img { inline-size: 100%; max-inline-size: 1120px; display: block; margin-inline: auto; }
+/* Liens utiles et réseaux sociaux du pied de page */
+.bonr-footer-brand { margin: 0 0 8px; }
+.bonr-footer-nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 12px; }
+.bonr-footer-nav a { color: inherit; text-decoration: none; font-size: 13px; }
+.bonr-footer-nav a:hover { text-decoration: underline; color: #b8860b; }
+.bonr-socials { display: flex; gap: 8px; margin: 10px 0 6px; }
+.bonr-socials a {
+  display: inline-grid; place-items: center; inline-size: 32px; block-size: 32px;
+  border-radius: 50%; background: #ffc84c; color: #07182b;
+  font-size: 12px; font-weight: 800; text-decoration: none;
+}
+.bonr-socials a:hover { filter: brightness(.92); }
 @media (max-width: 700px) {
-  body.homepage .bonr-hero, body.homepage .bonr-tv, body.homepage .bonr-club {
+  body.homepage .bonr-hero, body.homepage .bonr-club, .bonr-tv {
     padding-inline: 5%;
   }
   .bonr-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }

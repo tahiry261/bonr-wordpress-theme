@@ -84,6 +84,55 @@ function bonr_bouton( $label, $url, $class = 'btn' ) {
     return '<a class="' . esc_attr( $class ) . '" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
 }
 
+/** Bandeau B TV, rendu une seule fois dans le pied de page. */
+function bonr_bandeau_tv() {
+    ob_start();
+    echo '<section class="bonr-tv" style="' . bonr_fond( bonr_home( 'tv_image' ), 'center 45%' ) . '">';
+    echo '<div class="bonr-tv-inner">';
+    echo '<p class="bonr-tv-brand">' . esc_html( bonr_home( 'tv_brand' ) ) . '</p>';
+    $lignes = explode( "\n", (string) bonr_home( 'tv_lines' ) );
+    foreach ( $lignes as $ligne ) {
+        if ( trim( $ligne ) !== '' ) {
+            echo '<p class="bonr-tv-line">' . esc_html( $ligne ) . '</p>';
+        }
+    }
+    echo bonr_bouton( bonr_home( 'tv_button' ), bonr_home( 'tv_link' ), 'btn btn-outline' );
+    echo '</div></section>';
+    return ob_get_clean();
+}
+
+/** Liens utiles du pied de page, modifiables dans le Customizer. */
+function bonr_footer_links() {
+    $out = '<nav class="bonr-footer-nav" aria-label="Liens utiles">';
+    for ( $n = 1; $n <= 6; $n++ ) {
+        $label = trim( bonr_home( 'footer_link_' . $n . '_label' ) );
+        $url   = trim( bonr_home( 'footer_link_' . $n . '_url' ) );
+        if ( $label && $url ) {
+            $out .= '<a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>';
+        }
+    }
+    return $out . '</nav>';
+}
+
+/** Réseaux sociaux du pied de page. */
+function bonr_footer_socials() {
+    $comptes = array(
+        'facebook'  => array( 'f',  'Facebook' ),
+        'instagram' => array( 'IG', 'Instagram' ),
+        'linkedin'  => array( 'in', 'LinkedIn' ),
+        'youtube'   => array( '▶', 'YouTube' ),
+    );
+    $out = '<div class="bonr-socials">';
+    foreach ( $comptes as $cle => $infos ) {
+        $url = trim( bonr_home( 'social_' . $cle ) );
+        if ( ! $url ) {
+            continue;
+        }
+        $out .= '<a class="bonr-social-' . esc_attr( $cle ) . '" href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $infos[1] ) . '">' . esc_html( $infos[0] ) . '</a>';
+    }
+    return $out . '</div>';
+}
+
 /** Titre du Hero avec le mot accentué en doré. */
 function bonr_titre_hero() {
     $ligne2 = esc_html( bonr_home( 'hero_title_2' ) );
@@ -152,17 +201,8 @@ function bonr_home_sections_shortcode() {
     echo '</div>' . do_shortcode( '[bonr_magasins]' ) . '</section>';
     echo '</main>';
 
-    echo '<section class="bonr-tv" style="' . bonr_fond( bonr_home( 'tv_image' ), 'center 45%' ) . '">';
-    echo '<div class="bonr-tv-inner">';
-    echo '<p class="bonr-tv-brand">' . esc_html( bonr_home( 'tv_brand' ) ) . '</p>';
-    $lignes = explode( "\n", (string) bonr_home( 'tv_lines' ) );
-    foreach ( $lignes as $ligne ) {
-        if ( trim( $ligne ) !== '' ) {
-            echo '<p class="bonr-tv-line">' . esc_html( $ligne ) . '</p>';
-        }
-    }
-    echo bonr_bouton( bonr_home( 'tv_button' ), bonr_home( 'tv_link' ), 'btn btn-outline' );
-    echo '</div></section>';
+    // Le bandeau B TV est rendu une seule fois, dans le pied de page,
+    // juste après le Club : voir bonr_bandeau_tv() appelée par footer.php.
 
     echo '<section class="bonr-club" style="' . bonr_fond( bonr_home( 'club_image' ), 'center 60%' ) . '--bonr-portrait-h:' . (int) bonr_home( 'club_portrait_h' ) . 'px;">';
     echo '<figure class="bonr-club-portrait">';

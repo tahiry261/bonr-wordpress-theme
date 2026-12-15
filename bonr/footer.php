@@ -8,10 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 <?php get_template_part( 'template-parts/rail' ); ?>
 </div><!-- /.page-layout -->
 
-<a class="tv-footer" href="<?php echo esc_url( bonr_url( 'tv' ) ); ?>" aria-label="Accéder à B TV">
-  <img src="<?php echo esc_url( BONR_URI . '/assets/img/tv-bandeau.webp' ); ?>"
-       alt="B TV — Reportages, enquêtes, documentaires, interviews" loading="lazy" />
-</a>
+<?php echo bonr_bandeau_tv(); ?>
 
 <footer>
   <details class="sophie">
@@ -29,8 +26,9 @@ if ( ! defined( 'ABSPATH' ) ) exit;
     </form>
     <div aria-live="polite" id="answers"></div>
   </details>
-  <b>B ON R</b> · Podcasts · Presse · TV <span>Maquette de préproduction — partenaires et audiences à confirmer.</span>
-  <a href="mailto:contact@axala.fr">Contact</a>
+  <p class="bonr-footer-brand"><b>B ON R</b> · Podcasts · Presse · TV <span>Maquette de préproduction — partenaires et audiences à confirmer.</span></p>
+  <?php echo bonr_footer_links(); ?>
+  <?php echo bonr_footer_socials(); ?>
 </footer>
 
 <?php
