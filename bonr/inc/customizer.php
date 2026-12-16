@@ -54,7 +54,7 @@ function bonr_home_defaults() {
         'press_link'      => home_url( '/boutique/' ),
 
         // B TV.
-        'tv_image'        => $uploads . 'bonr-home-btv-ecrans.jpg',
+        'tv_image'        => $uploads . 'bonr-home-btv-studio.jpg',
         'tv_brand'        => 'B TV',
         'tv_lines'        => "Reportages · Enquêtes · Documentaires\nInterviews · Grands dossiers",
         'tv_button'       => 'Accéder à B TV →',
